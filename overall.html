@@ -647,7 +647,7 @@
           <button class="seg-btn" data-split="combined">Combined Decks</button>
         </div>
         <div class="seg-group" id="recordModeGroup" style="display:none;">
-          <button class="seg-btn active" data-rmode="all">All Games</button>
+          <button class="seg-btn active" data-rmode="all">All MVPs</button>
           <button class="seg-btn" data-rmode="unique">Best / Card</button>
         </div>
         <div class="seg-group" id="recordResultGroup" style="display:none;">
@@ -748,8 +748,8 @@
   <div id="recordsSection" style="display:none;">
     <div class="card">
       <div class="card-head">
-        <h2 class="card-title">Best Individual Card Performances</h2>
-        <span class="card-sub">Click a card to inspect its history · Click a matchup or row to open the match report</span>
+        <h2 class="card-title">Match MVP Hall of Fame</h2>
+        <span class="card-sub">1 MVP per match (highest Impact) · Click a card for its history · Click a matchup or row to open the match</span>
       </div>
       <div class="table-wrap">
         <table>
@@ -1151,48 +1151,82 @@ function computeDecks(activeMatches) {
 function computeRecordRows(activeMatches) {
   const rows = [];
   for (const m of activeMatches) {
-    for (const c of (m.cards || [])) {
-      if (curSide !== "both" && c.side !== curSide) continue;
-      const won = (c.side === m.winner_side);
-      const mySideObj = c.side === "p1" ? m.p1 : m.p2;
-      const oppSideObj = c.side === "p1" ? m.p2 : m.p1;
-      const kills = (c.units_defeated || 0) + (c.leaders_defeated || 0);
-      const played = c.played || 1;
-      const impact = Number(c.impact || 0);
-      const eff = c.res_spent > 0 ? (impact / c.res_spent) : null;
-      rows.push({
-        key: c.key,
-        name: c.name,
-        subtitle: c.subtitle || "",
-        set_code: c.set_code || "",
-        card_type: c.card_type || "Unit",
-        img: c.img || "",
-        back_img: c.back_img || "",
-        side: c.side,
-        pilot: c.side === "p1" ? m.p1_name : m.p2_name,
-        won,
-        file: m.file,
-        played_at: m.played_at || "",
-        rounds: m.rounds || 0,
-        my_deck: mySideObj.deck_name || mySideObj.leader,
-        my_color: mySideObj.color || "",
-        opp_deck: oppSideObj.deck_name || oppSideObj.leader,
-        opp_color: oppSideObj.color || "",
-        score: c.side === "p1" ? `${m.p1_hp}-${m.p2_hp}` : `${m.p2_hp}-${m.p1_hp}`,
-        played,
-        impact,
-        impact_per_copy: impact / played,
-        res_spent: c.res_spent || 0,
-        eff,
-        eff_sort: eff === null ? -999 : eff,
-        units_defeated: c.units_defeated || 0,
-        leaders_defeated: c.leaders_defeated || 0,
-        kills,
-        dmg: c.dmg || 0,
-        heal: c.heal || 0,
-        utility: Number(c.utility || 0),
-      });
+    const cards = m.cards || [];
+    if (!cards.length) continue;
+
+    // Pick the single Match MVP across both players (highest Impact; tie-break: Dmg -> Kills -> Winner)
+    let mvp = null;
+    for (const c of cards) {
+      if (!mvp) {
+        mvp = c;
+        continue;
+      }
+      const cImp = Number(c.impact || 0);
+      const mImp = Number(mvp.impact || 0);
+      if (cImp !== mImp) {
+        if (cImp > mImp) mvp = c;
+        continue;
+      }
+      const cDmg = c.dmg || 0;
+      const mDmg = mvp.dmg || 0;
+      if (cDmg !== mDmg) {
+        if (cDmg > mDmg) mvp = c;
+        continue;
+      }
+      const cKills = (c.units_defeated || 0) + (c.leaders_defeated || 0);
+      const mKills = (mvp.units_defeated || 0) + (mvp.leaders_defeated || 0);
+      if (cKills !== mKills) {
+        if (cKills > mKills) mvp = c;
+        continue;
+      }
+      if (c.side === m.winner_side && mvp.side !== m.winner_side) {
+        mvp = c;
+      }
     }
+
+    if (!mvp) continue;
+    if (curSide !== "both" && mvp.side !== curSide) continue;
+
+    const won = (mvp.side === m.winner_side);
+    const mySideObj = mvp.side === "p1" ? m.p1 : m.p2;
+    const oppSideObj = mvp.side === "p1" ? m.p2 : m.p1;
+    const kills = (mvp.units_defeated || 0) + (mvp.leaders_defeated || 0);
+    const played = mvp.played || 1;
+    const impact = Number(mvp.impact || 0);
+    const eff = mvp.res_spent > 0 ? (impact / mvp.res_spent) : null;
+
+    rows.push({
+      key: mvp.key,
+      name: mvp.name,
+      subtitle: mvp.subtitle || "",
+      set_code: mvp.set_code || "",
+      card_type: mvp.card_type || "Unit",
+      img: mvp.img || "",
+      back_img: mvp.back_img || "",
+      side: mvp.side,
+      pilot: mvp.side === "p1" ? m.p1_name : m.p2_name,
+      won,
+      file: m.file,
+      played_at: m.played_at || "",
+      rounds: m.rounds || 0,
+      my_deck: mySideObj.deck_name || mySideObj.leader,
+      my_color: mySideObj.color || "",
+      opp_deck: oppSideObj.deck_name || oppSideObj.leader,
+      opp_color: oppSideObj.color || "",
+      score: mvp.side === "p1" ? `${m.p1_hp}-${m.p2_hp}` : `${m.p2_hp}-${m.p1_hp}`,
+      played,
+      impact,
+      impact_per_copy: impact / played,
+      res_spent: mvp.res_spent || 0,
+      eff,
+      eff_sort: eff === null ? -999 : eff,
+      units_defeated: mvp.units_defeated || 0,
+      leaders_defeated: mvp.leaders_defeated || 0,
+      kills,
+      dmg: mvp.dmg || 0,
+      heal: mvp.heal || 0,
+      utility: Number(mvp.utility || 0),
+    });
   }
   return rows;
 }
@@ -1457,7 +1491,7 @@ function renderRecordsView(activeMatches) {
   }
 
   document.getElementById("navMeta").textContent =
-    `${activeMatches.length} matches · ${filtered.length} performances${curRecordMode === "unique" ? " (best per card)" : ""}`;
+    `${activeMatches.length} matches · ${filtered.length} MVPs${curRecordMode === "unique" ? " (best per card)" : ""}`;
 
   // Spotlights
   const spotBase = scoped;
@@ -1467,19 +1501,19 @@ function renderRecordsView(activeMatches) {
 
   document.getElementById("kpiGrid").innerHTML =
     kpiCard(
-      "#1 Single-Game Impact",
+      "#1 Match MVP",
       topImpact,
       topImpact ? `<b>${topImpact.impact.toFixed(1)}</b> pts · <span class="${topImpact.side === "p1" ? "p1" : "p2"}">${esc(topImpact.pilot)}</span> · ${topImpact.won ? "W" : "L"} vs ${esc(topImpact.opp_deck)}` : "",
       { matchFile: topImpact && topImpact.file, wide: topImpact && topImpact.card_type === "Leader" }
     ) +
     kpiCard(
-      "Most Damage in a Match",
+      "Most Damage (MVP)",
       topDmg,
       topDmg ? `<b>${topDmg.dmg}</b> dmg · <span class="${topDmg.side === "p1" ? "p1" : "p2"}">${esc(topDmg.pilot)}</span> · ${topDmg.won ? "W" : "L"} vs ${esc(topDmg.opp_deck)}` : "",
       { matchFile: topDmg && topDmg.file, wide: topDmg && topDmg.card_type === "Leader" }
     ) +
     kpiCard(
-      "Most Kills in a Match",
+      "Most Kills (MVP)",
       topKills,
       topKills ? `<b>${topKills.kills}</b> kills${topKills.leaders_defeated ? ` (+${topKills.leaders_defeated}L)` : ""} · <span class="${topKills.side === "p1" ? "p1" : "p2"}">${esc(topKills.pilot)}</span> · vs ${esc(topKills.opp_deck)}` : "",
       { matchFile: topKills && topKills.file, wide: topKills && topKills.card_type === "Leader" }
@@ -1533,7 +1567,7 @@ function renderRecordsView(activeMatches) {
   const moreBar = document.getElementById("recordsMoreBar");
   if (filtered.length > visible.length) {
     moreBar.style.display = "block";
-    moreBar.innerHTML = `<button type="button" class="preset-btn" id="showAllRecordsBtn">Show all ${filtered.length} performances (showing top ${visible.length})</button>`;
+    moreBar.innerHTML = `<button type="button" class="preset-btn" id="showAllRecordsBtn">Show all ${filtered.length} MVPs (showing top ${visible.length})</button>`;
   } else {
     moreBar.style.display = "none";
     moreBar.innerHTML = "";
