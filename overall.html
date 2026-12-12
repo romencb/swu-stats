@@ -235,7 +235,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    min-width: 220px;
+    min-width: 210px;
   }
   .c-thumb {
     width: 30px;
@@ -251,6 +251,21 @@
   }
   .c-name { font-weight: 600; color: var(--text); line-height: 1.25; display: flex; align-items: center; gap: 6px; }
   .c-meta { font-size: 11.5px; color: var(--text-3); display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+  .match-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .match-link:hover .m-title { color: #7dd3fc; }
+  .m-title { font-weight: 600; font-size: 12.5px; line-height: 1.25; }
+  .m-sub { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+  .show-more-bar {
+    padding: 12px 16px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
   .col-dot {
     display: inline-block;
     width: 8px;
@@ -274,6 +289,7 @@
   }
   .pill-p1 { background: rgba(30, 168, 80, 0.16); color: #6ce397; border-color: rgba(30, 168, 80, 0.35); }
   .pill-p2 { background: rgba(37, 137, 245, 0.16); color: #7cc0ff; border-color: rgba(37, 137, 245, 0.35); }
+  .pill-x { background: rgba(245, 185, 66, 0.14); color: #f6ca63; border-color: rgba(245, 185, 66, 0.32); }
   .ctrl-pill {
     display: inline-flex;
     align-items: center;
@@ -315,6 +331,7 @@
     border-radius: 5px;
     font-size: 10.5px;
     font-weight: 800;
+    flex-shrink: 0;
   }
   .f-w { background: rgba(30, 168, 80, 0.24); color: #5ce08b; border: 1px solid rgba(30, 168, 80, 0.38); }
   .f-l { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.34); }
@@ -578,6 +595,7 @@
       <div class="main-tabs" id="mainTabs">
         <button class="main-tab active" data-tab="cards">Cards</button>
         <button class="main-tab" data-tab="decks">Decks &amp; Elo</button>
+        <button class="main-tab" data-tab="records">Best Games</button>
       </div>
     </div>
     <div class="nav-meta" id="navMeta"></div>
@@ -605,6 +623,15 @@
         <button class="preset-btn" data-dpreset="games">Most Played</button>
         <button class="preset-btn" data-dpreset="hp_margin">Avg HP Margin</button>
       </div>
+      <div class="ctrl-row" id="recordPresetsRow" style="display:none;">
+        <button class="preset-btn active" data-rpreset="impact">Highest Impact</button>
+        <button class="preset-btn" data-rpreset="impact_per_copy">Best / Copy</button>
+        <button class="preset-btn" data-rpreset="dmg">Most Damage</button>
+        <button class="preset-btn" data-rpreset="kills">Most Kills</button>
+        <button class="preset-btn" data-rpreset="heal">Most Healing</button>
+        <button class="preset-btn" data-rpreset="utility">Most Utility</button>
+        <button class="preset-btn" data-rpreset="eff">Pts / Resource</button>
+      </div>
       <div class="ctrl-row">
         <div class="seg-group" id="dataGroup">
           <button class="seg-btn active" data-ver="all">All Data</button>
@@ -619,6 +646,15 @@
           <button class="seg-btn active" data-split="pilot">By Pilot</button>
           <button class="seg-btn" data-split="combined">Combined Decks</button>
         </div>
+        <div class="seg-group" id="recordModeGroup" style="display:none;">
+          <button class="seg-btn active" data-rmode="all">All Games</button>
+          <button class="seg-btn" data-rmode="unique">Best / Card</button>
+        </div>
+        <div class="seg-group" id="recordResultGroup" style="display:none;">
+          <button class="seg-btn active" data-rres="all">All</button>
+          <button class="seg-btn" data-rres="win">Wins</button>
+          <button class="seg-btn" data-rres="loss">Losses</button>
+        </div>
         <select id="typeSel">
           <option value="ALL">All Types</option>
           <option value="Unit">Unit</option>
@@ -626,7 +662,7 @@
           <option value="Upgrade">Upgrade</option>
           <option value="Leader">Leader</option>
         </select>
-        <label style="font-size:12.5px;color:var(--text-2);display:inline-flex;align-items:center;gap:6px;">
+        <label id="minCountWrap" style="font-size:12.5px;color:var(--text-2);display:inline-flex;align-items:center;gap:6px;">
           <span id="minLabel">Min plays</span>
           <input id="minCount" type="number" min="1" value="1" style="width:62px;" />
         </label>
@@ -707,6 +743,37 @@
       <div class="table-wrap" id="h2hWrap"></div>
     </div>
   </div>
+
+  <!-- BEST INDIVIDUAL MATCHES BY A CARD VIEW -->
+  <div id="recordsSection" style="display:none;">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Best Individual Card Performances</h2>
+        <span class="card-sub">Click a card to inspect its history · Click a matchup or row to open the match report</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th data-rcol="name">Card</th>
+              <th data-rcol="pilot">Pilot</th>
+              <th data-rcol="played_at">Match</th>
+              <th class="num" data-rcol="impact">Impact</th>
+              <th class="num" data-rcol="impact_per_copy">Avg / Copy</th>
+              <th class="num" data-rcol="eff">Pts / R</th>
+              <th class="num" data-rcol="kills">Kills</th>
+              <th class="num" data-rcol="dmg">Dmg</th>
+              <th class="num" data-rcol="heal">Heal</th>
+              <th class="num" data-rcol="utility">Utility</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTbody"></tbody>
+        </table>
+      </div>
+      <div id="recordsMoreBar" class="show-more-bar" style="display:none;"></div>
+    </div>
+  </div>
 </div>
 
 <!-- SLIDE-OVER HISTORY & H2H DRAWER -->
@@ -725,11 +792,16 @@ let curTab = "cards";
 let curDataVer = "all";
 let curSide = "both";
 let curPilotSplit = "pilot";
+let curRecordMode = "all";
+let curRecordResult = "all";
+let recordLimit = 100;
 
 let cardSortCol = "played";
 let cardSortAsc = false;
 let deckSortCol = "elo";
 let deckSortAsc = false;
+let recordSortCol = "impact";
+let recordSortAsc = false;
 
 let lastCardMap = new Map();
 let lastDeckMap = new Map();
@@ -1076,6 +1148,55 @@ function computeDecks(activeMatches) {
   return rows;
 }
 
+function computeRecordRows(activeMatches) {
+  const rows = [];
+  for (const m of activeMatches) {
+    for (const c of (m.cards || [])) {
+      if (curSide !== "both" && c.side !== curSide) continue;
+      const won = (c.side === m.winner_side);
+      const mySideObj = c.side === "p1" ? m.p1 : m.p2;
+      const oppSideObj = c.side === "p1" ? m.p2 : m.p1;
+      const kills = (c.units_defeated || 0) + (c.leaders_defeated || 0);
+      const played = c.played || 1;
+      const impact = Number(c.impact || 0);
+      const eff = c.res_spent > 0 ? (impact / c.res_spent) : null;
+      rows.push({
+        key: c.key,
+        name: c.name,
+        subtitle: c.subtitle || "",
+        set_code: c.set_code || "",
+        card_type: c.card_type || "Unit",
+        img: c.img || "",
+        back_img: c.back_img || "",
+        side: c.side,
+        pilot: c.side === "p1" ? m.p1_name : m.p2_name,
+        won,
+        file: m.file,
+        played_at: m.played_at || "",
+        rounds: m.rounds || 0,
+        my_deck: mySideObj.deck_name || mySideObj.leader,
+        my_color: mySideObj.color || "",
+        opp_deck: oppSideObj.deck_name || oppSideObj.leader,
+        opp_color: oppSideObj.color || "",
+        score: c.side === "p1" ? `${m.p1_hp}-${m.p2_hp}` : `${m.p2_hp}-${m.p1_hp}`,
+        played,
+        impact,
+        impact_per_copy: impact / played,
+        res_spent: c.res_spent || 0,
+        eff,
+        eff_sort: eff === null ? -999 : eff,
+        units_defeated: c.units_defeated || 0,
+        leaders_defeated: c.leaders_defeated || 0,
+        kills,
+        dmg: c.dmg || 0,
+        heal: c.heal || 0,
+        utility: Number(c.utility || 0),
+      });
+    }
+  }
+  return rows;
+}
+
 function badgeHtml(val) {
   const cls = val >= 10 ? "b-high" : (val >= 5 ? "b-mid" : "b-low");
   return `<span class="badge ${cls}">${val.toFixed(1)}</span>`;
@@ -1105,9 +1226,11 @@ function signedText(v) {
 
 function kpiCard(label, item, detailHtml, opts = {}) {
   const wide = opts.wide ? " wide" : "";
-  const attr = opts.deckKey
-    ? `data-open-deck="${esc(opts.deckKey)}"`
-    : (opts.cardKey ? `data-open-card="${esc(opts.cardKey)}"` : "");
+  const attr = opts.matchFile
+    ? `data-open-match="${esc(opts.matchFile)}"`
+    : (opts.deckKey
+        ? `data-open-deck="${esc(opts.deckKey)}"`
+        : (opts.cardKey ? `data-open-card="${esc(opts.cardKey)}"` : ""));
   if (!item) {
     return `<div class="kpi-card"><div><div class="kpi-label">${label}</div><div class="kpi-name dim">—</div></div></div>`;
   }
@@ -1291,11 +1414,136 @@ function renderDecksView(activeMatches) {
   renderH2HMatrix(filtered, allDecks, activeMatches, q);
 }
 
+function renderRecordsView(activeMatches) {
+  computeCards(activeMatches);
+  const allRows = computeRecordRows(activeMatches);
+  const typeVal = document.getElementById("typeSel").value;
+  const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+
+  const scoped = allRows.filter(r => {
+    if (typeVal !== "ALL" && r.card_type !== typeVal) return false;
+    if (curRecordResult === "win" && !r.won) return false;
+    if (curRecordResult === "loss" && r.won) return false;
+    return true;
+  });
+
+  let filtered = scoped.filter(r => {
+    if (!q) return true;
+    const hay = `${r.name} ${r.subtitle} ${r.set_code} ${r.pilot} ${r.my_deck} ${r.opp_deck}`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  filtered.sort((a, b) => {
+    if (recordSortCol === "name" || recordSortCol === "pilot" || recordSortCol === "played_at") {
+      const av = String(a[recordSortCol] || "");
+      const bv = String(b[recordSortCol] || "");
+      return recordSortAsc ? av.localeCompare(bv) : bv.localeCompare(av);
+    }
+    const k = recordSortCol === "eff" ? "eff_sort" : recordSortCol;
+    const diff = recordSortAsc ? (a[k] - b[k]) : (b[k] - a[k]);
+    if (diff !== 0) return diff;
+    return (b.impact - a.impact) || (b.dmg - a.dmg) || (b.kills - a.kills);
+  });
+
+  if (curRecordMode === "unique") {
+    const seen = new Set();
+    const dedup = [];
+    for (const r of filtered) {
+      if (seen.has(r.key)) continue;
+      seen.add(r.key);
+      dedup.push(r);
+    }
+    filtered = dedup;
+  }
+
+  document.getElementById("navMeta").textContent =
+    `${activeMatches.length} matches · ${filtered.length} performances${curRecordMode === "unique" ? " (best per card)" : ""}`;
+
+  // Spotlights
+  const spotBase = scoped;
+  const topImpact = [...spotBase].sort((a, b) => (b.impact - a.impact) || (b.dmg - a.dmg))[0];
+  const topDmg = [...spotBase].sort((a, b) => (b.dmg - a.dmg) || (b.impact - a.impact))[0];
+  const topKills = [...spotBase].sort((a, b) => (b.kills - a.kills) || (b.leaders_defeated - a.leaders_defeated) || (b.impact - a.impact))[0];
+
+  document.getElementById("kpiGrid").innerHTML =
+    kpiCard(
+      "#1 Single-Game Impact",
+      topImpact,
+      topImpact ? `<b>${topImpact.impact.toFixed(1)}</b> pts · <span class="${topImpact.side === "p1" ? "p1" : "p2"}">${esc(topImpact.pilot)}</span> · ${topImpact.won ? "W" : "L"} vs ${esc(topImpact.opp_deck)}` : "",
+      { matchFile: topImpact && topImpact.file, wide: topImpact && topImpact.card_type === "Leader" }
+    ) +
+    kpiCard(
+      "Most Damage in a Match",
+      topDmg,
+      topDmg ? `<b>${topDmg.dmg}</b> dmg · <span class="${topDmg.side === "p1" ? "p1" : "p2"}">${esc(topDmg.pilot)}</span> · ${topDmg.won ? "W" : "L"} vs ${esc(topDmg.opp_deck)}` : "",
+      { matchFile: topDmg && topDmg.file, wide: topDmg && topDmg.card_type === "Leader" }
+    ) +
+    kpiCard(
+      "Most Kills in a Match",
+      topKills,
+      topKills ? `<b>${topKills.kills}</b> kills${topKills.leaders_defeated ? ` (+${topKills.leaders_defeated}L)` : ""} · <span class="${topKills.side === "p1" ? "p1" : "p2"}">${esc(topKills.pilot)}</span> · vs ${esc(topKills.opp_deck)}` : "",
+      { matchFile: topKills && topKills.file, wide: topKills && topKills.card_type === "Leader" }
+    );
+
+  const visible = filtered.slice(0, recordLimit);
+  document.getElementById("recordsTbody").innerHTML = visible.map((r, i) => {
+    const isLdr = r.card_type === "Leader";
+    const thumb = r.img
+      ? `<img class="c-thumb${isLdr ? " wide" : ""} zoomable" data-back="${esc(r.back_img || '')}" src="${esc(r.img)}" alt="">`
+      : `<div class="c-thumb${isLdr ? " wide" : ""}"></div>`;
+    const rankCls = i === 0 ? "rank-1" : (i === 1 ? "rank-2" : (i === 2 ? "rank-3" : ""));
+    const codeTxt = r.set_code ? `<span class="pill">${esc(r.set_code)}</span>` : "";
+    const copiesTxt = r.played > 1 ? `<span class="pill pill-x" title="Copies played in this match">&times;${r.played}</span>` : "";
+    const ldrBadge = r.leaders_defeated ? `<span class="ldr-k" title="Leader kills">+${r.leaders_defeated}L</span>` : "";
+    const effTxt = r.eff !== null ? r.eff.toFixed(2) : "—";
+    const pilotPill = `<span class="ctrl-pill ${r.side === "p1" ? "pill-p1" : "pill-p2"}">${esc(r.pilot)}</span>`;
+
+    return `
+      <tr class="clickable" data-open-match="${esc(r.file)}">
+        <td><span class="rank-num ${rankCls}">${i + 1}</span></td>
+        <td data-open-card="${esc(r.key)}" title="Click to inspect card history">
+          <div class="card-cell">
+            ${thumb}
+            <div>
+              <div class="c-name"><span>${esc(r.name)}</span>${copiesTxt}</div>
+              <div class="c-meta"><span class="pill">${esc(r.card_type)}</span>${codeTxt}${r.subtitle ? `<span>${esc(r.subtitle)}</span>` : ""}</div>
+            </div>
+          </div>
+        </td>
+        <td>${pilotPill}</td>
+        <td>
+          <a class="match-link" href="${esc(r.file)}">
+            <span class="f-pill ${r.won ? "f-w" : "f-l"}">${r.won ? "W" : "L"}</span>
+            <div>
+              <div class="m-title">${esc(r.my_deck)} <span class="dim">vs</span> ${esc(r.opp_deck)}</div>
+              <div class="m-sub">${esc(r.played_at || "—")} · ${esc(r.score)} · R${r.rounds}</div>
+            </div>
+          </a>
+        </td>
+        <td class="num">${badgeHtml(r.impact)}</td>
+        <td class="num ${r.played > 1 ? "" : "dim"}">${r.impact_per_copy.toFixed(1)}</td>
+        <td class="num ${r.eff !== null ? "" : "dim"}">${effTxt}</td>
+        <td class="num ${r.kills ? "" : "dim"}"><b>${r.kills}</b>${ldrBadge}</td>
+        <td class="num ${r.dmg ? "" : "dim"}">${r.dmg}</td>
+        <td class="num ${r.heal ? "" : "dim"}">${r.heal}</td>
+        <td class="num ${r.utility ? "" : "dim"}">${r.utility.toFixed(1)}</td>
+      </tr>`;
+  }).join("");
+
+  const moreBar = document.getElementById("recordsMoreBar");
+  if (filtered.length > visible.length) {
+    moreBar.style.display = "block";
+    moreBar.innerHTML = `<button type="button" class="preset-btn" id="showAllRecordsBtn">Show all ${filtered.length} performances (showing top ${visible.length})</button>`;
+  } else {
+    moreBar.style.display = "none";
+    moreBar.innerHTML = "";
+  }
+}
+
 function renderH2HMatrix(filtered, allDecks, activeMatches, q) {
   const wrap = document.getElementById("h2hWrap");
   const subEl = document.getElementById("h2hSub");
 
-  // Build exact directed H2H map directly from activeMatches so every single game populates
   const pairMap = new Map();
   const addPair = (rk, ck, won) => {
     const pk = `${rk}>>>${ck}`;
@@ -1350,7 +1598,6 @@ function renderH2HMatrix(filtered, allDecks, activeMatches, q) {
     subEl.textContent = "Romén's decks (rows) vs. Marcelo's decks (columns) · Romén's W-L record · Click any cell for match log";
   }
 
-  // Keep only rows that have at least 1 populated cell against colDecks
   const colKeySet = new Set(colDecks.map(c => c.key));
   rowDecks = rowDecks.filter(rd => [...rd.h2h.keys()].some(ok => colKeySet.has(ok)));
 
@@ -1497,7 +1744,7 @@ function openCardDrawer(cardKey) {
         <span class="f-pill ${h.won ? "f-w" : "f-l"}">${h.won ? "W" : "L"}</span>
         <div style="min-width:0;">
           <div class="hist-main">${esc(h.my_deck)} <span class="dim">vs</span> ${esc(h.opp_deck)}</div>
-          <div class="hist-sub">${esc(h.played_at || "—")} · ${esc(h.pilot)} · ${esc(h.score)} · R${h.rounds} · ×${h.played}</div>
+          <div class="hist-sub">${esc(h.played_at || "—")} · ${esc(h.pilot)} · ${esc(h.score)} · R${h.rounds} · &times;${h.played}</div>
         </div>
       </div>
       <div class="hist-right">
@@ -1653,20 +1900,34 @@ function closeDrawer() {
 
 function render() {
   const isCards = curTab === "cards";
+  const isDecks = curTab === "decks";
+  const isRecords = curTab === "records";
+
   document.getElementById("cardsSection").style.display = isCards ? "" : "none";
-  document.getElementById("decksSection").style.display = isCards ? "none" : "";
+  document.getElementById("decksSection").style.display = isDecks ? "" : "none";
+  document.getElementById("recordsSection").style.display = isRecords ? "" : "none";
+
   document.getElementById("cardPresetsRow").style.display = isCards ? "flex" : "none";
-  document.getElementById("deckPresetsRow").style.display = isCards ? "none" : "flex";
-  document.getElementById("typeSel").style.display = isCards ? "" : "none";
-  document.getElementById("pilotSplitGroup").style.display = isCards ? "none" : "inline-flex";
+  document.getElementById("deckPresetsRow").style.display = isDecks ? "flex" : "none";
+  document.getElementById("recordPresetsRow").style.display = isRecords ? "flex" : "none";
+
+  document.getElementById("typeSel").style.display = (isCards || isRecords) ? "" : "none";
+  document.getElementById("pilotSplitGroup").style.display = isDecks ? "inline-flex" : "none";
+  document.getElementById("recordModeGroup").style.display = isRecords ? "inline-flex" : "none";
+  document.getElementById("recordResultGroup").style.display = isRecords ? "inline-flex" : "none";
+  document.getElementById("minCountWrap").style.display = isRecords ? "none" : "inline-flex";
+
   document.getElementById("minLabel").textContent = isCards ? "Min plays" : "Min games";
   document.getElementById("searchBox").placeholder = isCards
     ? "Search card, subtitle, or set..."
-    : "Search leader, color, controller, or base...";
+    : (isDecks
+        ? "Search leader, color, controller, or base..."
+        : "Search card, deck, pilot, or set...");
 
   const activeMatches = getFilteredMatches();
   if (isCards) renderCardsView(activeMatches);
-  else renderDecksView(activeMatches);
+  else if (isDecks) renderDecksView(activeMatches);
+  else renderRecordsView(activeMatches);
 }
 
 // Tab switching
@@ -1675,6 +1936,7 @@ document.querySelectorAll("#mainTabs .main-tab").forEach(btn => {
     document.querySelectorAll("#mainTabs .main-tab").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     curTab = btn.dataset.tab;
+    recordLimit = 100;
     document.getElementById("minCount").value = "1";
     document.getElementById("searchBox").value = "";
     render();
@@ -1716,12 +1978,25 @@ document.querySelectorAll("[data-dpreset]").forEach(btn => {
   });
 });
 
+// Best Games presets
+document.querySelectorAll("[data-rpreset]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-rpreset]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    recordSortCol = btn.dataset.rpreset;
+    recordSortAsc = false;
+    recordLimit = 100;
+    render();
+  });
+});
+
 // Shared segment controls
 document.querySelectorAll("#dataGroup .seg-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("#dataGroup .seg-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     curDataVer = btn.dataset.ver;
+    recordLimit = 100;
     render();
   });
 });
@@ -1731,6 +2006,7 @@ document.querySelectorAll("#sideGroup .seg-btn").forEach(btn => {
     document.querySelectorAll("#sideGroup .seg-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     curSide = btn.dataset.side;
+    recordLimit = 100;
     render();
   });
 });
@@ -1740,6 +2016,26 @@ document.querySelectorAll("#pilotSplitGroup .seg-btn").forEach(btn => {
     document.querySelectorAll("#pilotSplitGroup .seg-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     curPilotSplit = btn.dataset.split;
+    render();
+  });
+});
+
+document.querySelectorAll("#recordModeGroup .seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#recordModeGroup .seg-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    curRecordMode = btn.dataset.rmode;
+    recordLimit = 100;
+    render();
+  });
+});
+
+document.querySelectorAll("#recordResultGroup .seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#recordResultGroup .seg-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    curRecordResult = btn.dataset.rres;
+    recordLimit = 100;
     render();
   });
 });
@@ -1763,13 +2059,29 @@ document.querySelectorAll("th[data-dcol]").forEach(th => {
   });
 });
 
-["typeSel", "minCount", "searchBox"].forEach(id => {
-  document.getElementById(id).addEventListener("input", render);
-  document.getElementById(id).addEventListener("change", render);
+document.querySelectorAll("th[data-rcol]").forEach(th => {
+  th.addEventListener("click", () => {
+    const col = th.dataset.rcol;
+    if (recordSortCol === col) recordSortAsc = !recordSortAsc;
+    else { recordSortCol = col; recordSortAsc = (col === "name" || col === "pilot"); }
+    recordLimit = 100;
+    render();
+  });
 });
 
-// Delegated clicks for drawers & H2H filtering
+["typeSel", "minCount", "searchBox"].forEach(id => {
+  const handler = () => { recordLimit = 100; render(); };
+  document.getElementById(id).addEventListener("input", handler);
+  document.getElementById(id).addEventListener("change", handler);
+});
+
+// Delegated clicks for drawers, H2H filtering & match navigation
 document.addEventListener("click", ev => {
+  if (ev.target.closest("#showAllRecordsBtn")) {
+    recordLimit = 99999;
+    render();
+    return;
+  }
   if (ev.target.closest("#drawerCloseBtn") || ev.target.id === "detailBackdrop") {
     closeDrawer();
     return;
@@ -1784,6 +2096,9 @@ document.addEventListener("click", ev => {
     openDeckDrawer(activeDrawer.key, activeDrawer.oppKey === oppK ? null : oppK);
     return;
   }
+  if (ev.target.closest("a.match-link, a.hist-row, a.nav-back")) {
+    return;
+  }
   const cardEl = ev.target.closest("[data-open-card]");
   if (cardEl) {
     openCardDrawer(cardEl.getAttribute("data-open-card"));
@@ -1794,6 +2109,12 @@ document.addEventListener("click", ev => {
     const dk = deckEl.getAttribute("data-open-deck");
     const ok = deckEl.getAttribute("data-open-opp") || null;
     openDeckDrawer(dk, ok);
+    return;
+  }
+  const matchEl = ev.target.closest("[data-open-match]");
+  if (matchEl) {
+    const mf = matchEl.getAttribute("data-open-match");
+    if (mf) window.location.href = mf;
   }
 });
 
