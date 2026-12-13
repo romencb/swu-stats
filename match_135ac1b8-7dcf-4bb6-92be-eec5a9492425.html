@@ -1051,7 +1051,7 @@ function calcEntry(e) {
   if (e.action_drawn) addPos(`Draw (${e.action_drawn})`, pDraw);
   if (discPts > 0) addPos(`Discard (${(e.opp_discards || []).length || 1})`, discPts);
   if (e.ramp_value) addPos(`Ramp`, pRamp);
-  if (e.tempo_displaced) addPos(`Bounce/Cap`, pTempo);
+  if (e.tempo_displaced) addPos(`Tempo/Util`, pTempo);
 
   const nDmg = (e.friendly_dmg_dealt || 0) * W.unit_dmg;
   const nKill = (e.friendly_units_defeated || 0) * W.unit_kill + (e.friendly_leaders_defeated || 0) * W.leader_kill;
