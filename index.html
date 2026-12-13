@@ -164,8 +164,8 @@
   }
   #cardZoomImg {
     display: block;
-    max-width: 340px;
-    max-height: 440px;
+    max-width: min(460px, 46vw);
+    max-height: min(520px, 84vh);
     width: auto;
     height: auto;
     border-radius: 8px;
@@ -322,7 +322,18 @@ render();
     overlay.style.display = "none";
   });
 
+  function applyZoomDims() {
+    if (!zoomImg.naturalWidth || !zoomImg.naturalHeight) return;
+    if (zoomImg.naturalWidth > zoomImg.naturalHeight) {
+      zoomImg.style.width = "min(440px, 44vw)";
+      zoomImg.style.height = "auto";
+    } else {
+      zoomImg.style.height = "min(480px, 80vh)";
+      zoomImg.style.width = "auto";
+    }
+  }
   zoomImg.addEventListener("load", () => {
+    applyZoomDims();
     if (activeEl) positionOverlay(lastX, lastY);
   });
 
