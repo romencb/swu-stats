@@ -999,7 +999,9 @@ function sideLabel(side) {
 }
 
 function calcEntry(e) {
-  const unitRem = (e.unit_dmg || 0) + (e.removal_dmg || 0) + (e.upgrade_attack_dmg || 0);
+  const rawUnitRem = (e.unit_dmg || 0) + (e.removal_dmg || 0);
+  const upgAtkDmg = (e.upgrade_attack_dmg || 0);
+  const unitRem = rawUnitRem + upgAtkDmg;
   const kills = (e.units_defeated || 0) + (e.leaders_defeated || 0);
 
   let discPts = 0;
@@ -1017,7 +1019,8 @@ function calcEntry(e) {
   const addNeg = (lbl, val) => { if (Math.abs(val) > 0.001) negParts.push(`${lbl} -${val.toFixed(1)}`); };
 
   const pBase = (e.base_dmg || 0) * W.base_dmg;
-  const pUnit = unitRem * W.unit_dmg;
+  const pUnit = rawUnitRem * W.unit_dmg;
+  const pUpg = upgAtkDmg * W.unit_dmg;
   const pKill = (e.units_defeated || 0) * W.unit_kill + (e.leaders_defeated || 0) * W.leader_kill;
   const pShBrk = (e.shields_broken || 0) * W.shield_broken;
   const pSent = (e.sentinel_absorbed || 0) * W.sentinel_absorbed;
@@ -1031,7 +1034,11 @@ function calcEntry(e) {
   const pTempo = (e.tempo_displaced || 0) * W.tempo_cost_mult;
 
   addPos(`Base (${e.base_dmg})`, pBase);
-  addPos(`Unit/Rem (${unitRem})`, pUnit);
+  addPos(`Unit/Rem (${rawUnitRem})`, pUnit);
+  if (upgAtkDmg) {
+    const upgLbl = e.upgrade_attacks ? `Upg Atk (${upgAtkDmg} · ${e.upgrade_attacks}x)` : `Upg Atk (${upgAtkDmg})`;
+    addPos(upgLbl, pUpg);
+  }
   if (kills > 0) addPos(`Kills (${kills})`, pKill);
   if (e.shields_broken) addPos(`Shld Brk (${e.shields_broken})`, pShBrk);
   if (e.sentinel_absorbed) addPos(`Sentinel (${e.sentinel_absorbed})`, pSent);
@@ -1057,7 +1064,7 @@ function calcEntry(e) {
 
   const friendlyPen = nDmg + nKill + nShld;
   const utilityPts = pShBrk + pSent + pTokBuff + pShld + pUnitTok + pDraw + discPts + pRamp + pTempo;
-  const impact = (pBase + pUnit + pKill + pHeal + utilityPts) - friendlyPen;
+  const impact = (pBase + pUnit + pUpg + pKill + pHeal + utilityPts) - friendlyPen;
 
   let eff = null;
   let effSort = -999;
