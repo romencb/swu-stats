@@ -2298,11 +2298,17 @@ document.querySelectorAll("#aspectGroup .attr-btn").forEach(btn => {
     const v = btn.dataset.aspect;
     if (v === "ALL") {
       curAspects.clear();
+      curMultiAspect = false;
+      curDoubleAspect = false;
+    } else if (v === "MULTI") {
+      curMultiAspect = !curMultiAspect;
+    } else if (v === "DOUBLE") {
+      curDoubleAspect = !curDoubleAspect;
+      if (curDoubleAspect) curAspects.delete("Neutral");
     } else if (v === "Neutral") {
-      if (curAspects.has("Neutral")) curAspects.clear();
-      else { curAspects.clear(); curAspects.add("Neutral"); }
+      if (curAspects.has("Neutral")) curAspects.delete("Neutral");
+      else { curAspects.add("Neutral"); curDoubleAspect = false; }
     } else {
-      curAspects.delete("Neutral");
       if (curAspects.has(v)) curAspects.delete(v);
       else curAspects.add(v);
     }
