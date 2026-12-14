@@ -1921,6 +1921,20 @@ renderHeader();
 renderTopStats();
 renderFilterPills();
 renderTempoAndTimeline();
+
+(function() {
+  const wrap = document.getElementById("resModeToggle");
+  if (!wrap) return;
+  wrap.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button");
+    if (!btn) return;
+    const mode = btn.dataset.mode || (btn.textContent.toLowerCase().includes("spent") ? "spent" : "total");
+    curResMode = mode;
+    wrap.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+    renderResourcesChart();
+  });
+})();
+
 renderBoardReplay();
 renderLegend();
 recompute();
