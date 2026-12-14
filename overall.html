@@ -927,12 +927,13 @@ const COLOR_ASPECTS = new Set(["Vigilance", "Command", "Aggression", "Cunning"])
 function matchesAspectAndCost(item) {
   const asps = Array.isArray(item.aspects) ? item.aspects : [];
 
+  const counts = {};
+  for (const a of asps) {
+    if (COLOR_ASPECTS.has(a)) counts[a] = (counts[a] || 0) + 1;
+  }
+  const doubledColors = Object.keys(counts).filter(k => counts[k] >= 2);
+
   if (curDoubleAspect) {
-    const counts = {};
-    for (const a of asps) {
-      if (COLOR_ASPECTS.has(a)) counts[a] = (counts[a] || 0) + 1;
-    }
-    const doubledColors = Object.keys(counts).filter(k => counts[k] >= 2);
     if (!doubledColors.length) return false;
     const selColors = [...curAspects].filter(a => COLOR_ASPECTS.has(a));
     if (selColors.length > 0 && !doubledColors.some(c => selColors.includes(c))) return false;
@@ -946,6 +947,7 @@ function matchesAspectAndCost(item) {
         if (!asps.includes(req)) return false;
       }
     } else {
+      if (!curDoubleAspect && doubledColors.length > 0) return false;
       if (asps.length === 0) {
         if (!curAspects.has("Neutral")) return false;
       } else {
