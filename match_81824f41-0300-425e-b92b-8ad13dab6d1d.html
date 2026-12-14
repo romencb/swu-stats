@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Romén vs Marcelo (0-2) — SWU Match Center</title>
+<style>
+  :root {
+    --bg: #111111;
+    --surface: #1c1c1c;
+    --surface-2: #242424;
+    --surface-hover: #2a2a2a;
+    --border: #2c2c2c;
+    --text: #f3f3f3;
+    --text-2: #a0a0a0;
+    --text-3: #737373;
+    --p1: #1ea850;
+    --p2: #2589f5;
+    --fm-blue: #0095ff;
+    --fm-green: #1ea850;
+    --fm-lime: #5bb842;
+    --fm-amber: #e28d22;
+    --fm-red: #dc3c3c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--text); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* TOP NAV BAR */
+  .nav {
+    background: #171717;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .nav-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-2);
+  }
+  .nav-back:hover { color: var(--text); text-decoration: none; }
+  .nav-brand {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: var(--text-2);
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 18px 20px 56px;
+  }
+
+  /* CARD SURFACE */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .card + .card { margin-top: 16px; }
+  .card-head {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .card-body { padding: 18px 20px; }
+
+  /* MATCH HEADER CARD (FOTMOB STYLE) */
+  .match-header {
+    padding: 16px 24px 22px;
+  }
+  .mh-meta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--text-2);
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .mh-dot { color: var(--text-3); }
+  .mh-grid {
+    display: grid;
+    grid-template-columns: 1fr 164px 1fr;
+    align-items: center;
+    gap: 16px;
+  }
+  .player-side {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+  }
+  .player-side.left { justify-content: flex-end; text-align: right; }
+  .player-side.right { justify-content: flex-start; text-align: left; }
+
+  .leader-img {
+    height: 84px;
+    width: auto;
+    max-width: 124px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: #121212;
+    border: 1px solid #333333;
+    flex-shrink: 0;
+  }
+  .p-info { min-width: 0; }
+  .p-name-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .player-side.left .p-name-row { justify-content: flex-end; }
+  .p-name {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    color: var(--text);
+  }
+  .p-color-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .p-deck {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-2);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .p-sub {
+    font-size: 12px;
+    color: var(--text-3);
+    margin-top: 2px;
+  }
+
+  .score-center {
+    text-align: center;
+  }
+  .score-nums {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.05;
+  }
+  .score-nums .sep { color: var(--text-3); margin: 0 5px; font-weight: 500; }
+  .score-sub {
+    margin-top: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-2);
+  }
+  .score-winner {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--text-2);
+    font-weight: 600;
+  }
+
+  .mh-footer {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  .mh-footer b { color: var(--text); font-weight: 600; }
+
+  .notice-bar {
+    margin-top: 14px;
+    padding: 10px 16px;
+    background: #181818;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 12.5px;
+    color: var(--text-2);
+  }
+  .notice-bar b { color: var(--text); }
+
+  /* MAIN 2-COL GRID (FOTMOB DESKTOP MATCH CENTER) */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 16px;
+    margin-top: 16px;
+    align-items: start;
+  }
+  @media (max-width: 920px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .mh-grid { grid-template-columns: 1fr; gap: 14px; }
+    .player-side.left, .player-side.right { justify-content: center; text-align: center; flex-direction: column; }
+    .player-side.left .p-name-row { justify-content: center; }
+  }
+
+  /* FOTMOB TOP STATS */
+  .share-wrap { margin-bottom: 18px; }
+  .share-lbl {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--text-2);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .share-bar {
+    display: flex;
+    height: 30px;
+    border-radius: 8px;
+    overflow: hidden;
+    gap: 2px;
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .share-seg {
+    display: flex;
+    align-items: center;
+    padding: 0 11px;
+    color: #ffffff;
+    min-width: 44px;
+  }
+  .share-seg.p1 { background: var(--p1); justify-content: flex-start; }
+  .share-seg.p2 { background: var(--p2); justify-content: flex-end; }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: 76px 1fr 76px;
+    align-items: center;
+    padding: 8px 0;
+    border-top: 1px solid #252525;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-row:first-child { border-top: none; }
+  .stat-cell { display: flex; }
+  .stat-cell.left { justify-content: flex-start; }
+  .stat-cell.right { justify-content: flex-end; }
+  .stat-val {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    padding: 3px 10px;
+    border-radius: 999px;
+    min-width: 34px;
+    text-align: center;
+  }
+  .stat-val.muted { color: var(--text-3); font-weight: 600; }
+  .stat-val.lead-p1 { background: var(--p1); color: #ffffff; }
+  .stat-val.lead-p2 { background: var(--p2); color: #ffffff; }
+  .stat-name {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-2);
+    font-weight: 500;
+  }
+
+  /* FOTMOB RATING PILL */
+  .rating-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 46px;
+    padding: 3px 8px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+  }
+  .r-mvp { background: var(--fm-blue); }
+  .r-hi { background: var(--fm-green); }
+  .r-mid { background: var(--fm-lime); }
+  .r-low { background: var(--fm-amber); }
+  .r-zero { background: #333333; color: var(--text-2); }
+  .r-neg { background: var(--fm-red); }
+
+  /* PERFORMERS / POTM STACK */
+  .award-list { display: flex; flex-direction: column; }
+  .award-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 20px;
+    border-bottom: 1px solid #252525;
+  }
+  .award-row:last-child { border-bottom: none; }
+  .award-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .award-art {
+    width: 44px;
+    height: 62px;
+    object-fit: contain;
+    border-radius: 5px;
+    background: #121212;
+    flex-shrink: 0;
+  }
+  .award-k { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-3); }
+  .award-name { font-size: 14.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .award-sub { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+  .award-right { text-align: right; flex-shrink: 0; }
+
+  /* CENTER-SPINE MATCH EVENTS TIMELINE (FOTMOB) */
+  .tl-wrap {
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 6px 0;
+  }
+  .tl-row {
+    display: grid;
+    grid-template-columns: 1fr 48px 1fr;
+    align-items: start;
+    padding: 8px 0;
+    position: relative;
+  }
+  .tl-row::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: #2c2c2c;
+    transform: translateX(-0.5px);
+  }
+  .tl-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .tl-col.left { align-items: flex-end; padding-right: 12px; text-align: right; }
+  .tl-col.right { align-items: flex-start; padding-left: 12px; text-align: left; }
+  .tl-chip {
+    background: var(--surface-2);
+    border: 1px solid #303030;
+    padding: 3px 8px;
+    border-radius: 6px;
+    color: var(--text);
+    font-weight: 500;
+    max-width: 100%;
+  }
+  .tl-empty { color: var(--text-3); font-size: 11.5px; padding-top: 4px; }
+  .tl-mid {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+  .tl-rd {
+    width: 32px;
+    height: 24px;
+    border-radius: 999px;
+    background: #242424;
+    border: 1px solid #383838;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* SEGMENTED FILTER TABS (FOTMOB PILLS) */
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pill-btn {
+    background: transparent;
+    color: var(--text-2);
+    border: 1px solid #323232;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pill-btn:hover { background: var(--surface-2); color: var(--text); }
+  .pill-btn.active {
+    background: var(--text);
+    color: #111111;
+    border-color: var(--text);
+  }
+  .check-lbl {
+    font-size: 12px;
+    color: var(--text-2);
+    margin-left: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+
+  /* BOX SCORE TABLE */
+  .table-scroll { overflow-x: auto; }
+  table.box {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  table.box th {
+    padding: 11px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-2);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+  table.box th:first-child { text-align: left; padding-left: 20px; }
+  table.box th:last-child { padding-right: 20px; }
+  table.box th:hover { color: var(--text); }
+  table.box td {
+    padding: 10px 10px;
+    border-bottom: 1px solid #242424;
+    text-align: center;
+    color: var(--text);
+  }
+  table.box td:first-child { text-align: left; padding-left: 20px; }
+  table.box td:last-child { padding-right: 20px; }
+  tr.data-row:hover { background: var(--surface-hover); cursor: pointer; }
+  tr.detail-row { display: none; background: #161616; }
+  tr.detail-row.open { display: table-row; }
+
+  .card-cell { display: flex; align-items: center; gap: 10px; }
+  .mini-art {
+    width: 34px;
+    height: 46px;
+    object-fit: contain;
+    border-radius: 4px;
+    background: #121212;
+    flex-shrink: 0;
+  }
+  .c-name { font-weight: 600; color: var(--text); }
+  .c-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--text-2);
+    margin-top: 2px;
+    flex-wrap: wrap;
+  }
+  .side-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+    color: var(--text-2);
+  }
+  .s-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .s-dot.p1 { background: var(--p1); }
+  .s-dot.p2 { background: var(--p2); }
+
+  .micro-tag {
+    font-size: 10.5px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-weight: 600;
+  }
+  .micro-free { background: rgba(30, 168, 80, 0.18); color: #5ce08a; }
+  .num-dim { color: var(--text-3); }
+  .num-neg { color: var(--fm-red); font-weight: 700; }
+  .num-eff { color: var(--text); font-weight: 700; }
+
+  /* TEMPO SVG */
+  .svg-box { width: 100%; height: 215px; display: block; }
+  .chart-key {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  .chart-key span { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* COMPACT FORMULA LEGEND */
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 8px;
+  }
+  .legend-item {
+    background: #171717;
+    border: 1px solid #262626;
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+  }
+  .legend-k { color: var(--text-2); }
+  .legend-v { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .legend-v.neg { color: var(--fm-red); }
+  .legend-v.blue { color: var(--fm-blue); }
+
+  /* HOVER CARD ZOOM & LEADER FLIP */
+  .zoomable { cursor: zoom-in; }
+  #cardZoomOverlay {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.78));
+  }
+  #cardZoomOverlay.show { display: flex; }
+  #cardZoomImg {
+    max-width: min(460px, 46vw);
+    max-height: min(520px, 84vh);
+    width: auto;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid #3a3a3a;
+    background: #111111;
+    display: block;
+  }
+  #cardZoomHint {
+    display: none;
+    background: rgba(17, 17, 17, 0.92);
+    border: 1px solid #383838;
+    color: #d4d4d4;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  #cardZoomHint.show { display: inline-block; }
+
+  .tl-col { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .tl-col.left { justify-content: flex-end; }
+  .tl-col.right { justify-content: flex-start; }
+  .tl-card {
+    width: 38px;
+    height: 53px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #1f242d;
+    display: block;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+  }
+  .tl-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+  .tl-card.tl-leader {
+    width: 53px;
+    height: 38px;
+    border-color: rgba(245, 185, 66, 0.75);
+    box-shadow: 0 0 0 1px rgba(245, 185, 66, 0.25);
+  }
+
+  .res-mode-wrap {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 7px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .res-mode-btn {
+    background: transparent;
+    border: 0;
+    color: var(--text-3);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .res-mode-btn.active {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--text);
+  }
+
+  /* Round-by-Round Board Replay */
+  .board-ctrl-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .board-btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .board-btn:hover { border-color: rgba(255,255,255,0.28); }
+  .board-btn.active { background: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.55); color: #e8f7ff; }
+  .board-slider {
+    width: 190px;
+    accent-color: #38bdf8;
+    cursor: pointer;
+  }
+  .board-stage {
+    position: relative;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.025), transparent 72%);
+  }
+  
+.b-unit.defeated {
+  border: 2px solid #ef4444 !important;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.45);
+  opacity: 0.88;
+}
+.b-unit.defeated .b-unit-img,
+.b-unit.defeated .b-unit-fallback {
+  filter: grayscale(100%) brightness(0.68);
+}
+.b-ko-badge {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  background: rgba(220, 38, 38, 0.94);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  z-index: 4;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.b-tok.sh {
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #fff;
+  border: 1px solid #bae6fd;
+  font-weight: 800;
+}
+.b-tok.exp {
+  background: linear-gradient(135deg, #15803d, #22c55e);
+  color: #fff;
+  border: 1px solid #bbf7d0;
+  font-weight: 800;
+}
+.b-tok.wk {
+  background: linear-gradient(135deg, #7e22ce, #a855f7);
+  color: #fff;
+  border: 1px solid #e9d5ff;
+  font-weight: 800;
+}
+.b-tok.adv {
+  background: linear-gradient(135deg, #b45309, #f59e0b);
+  color: #fff;
+  border: 1px solid #fde68a;
+  font-weight: 800;
+}
+.board-svg-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+  overflow: visible;
+}
+
+.board-svg-overlay-orig {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 6;
+    overflow: visible;
+  }
+  .board-pbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    position: relative;
+    z-index: 2;
+  }
+  .board-pbar.p1 { border-left: 3px solid var(--p1); }
+  .board-pbar.p2 { border-left: 3px solid var(--p2); }
+  .board-pleft { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .board-ldr-img {
+    width: 58px;
+    height: 41px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: var(--surface-2);
+    flex-shrink: 0;
+  }
+  .board-ldr-img.exhausted { opacity: 0.62; filter: saturate(0.7); }
+  .board-pstats { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .b-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+  }
+  .b-pill-hp1 { border-color: rgba(30, 168, 80, 0.45); color: #6ce397; }
+  .b-pill-hp2 { border-color: rgba(37, 137, 245, 0.45); color: #7cc0ff; }
+  .b-pill-cred { background: rgba(234, 179, 8, 0.16); border-color: rgba(234, 179, 8, 0.5); color: #fde047; }
+  .b-pill-abil { background: rgba(168, 85, 247, 0.2); border-color: rgba(168, 85, 247, 0.55); color: #e9d5ff; }
+  .b-pill-dep { background: rgba(245, 185, 66, 0.2); border-color: rgba(245, 185, 66, 0.55); color: #fde68a; }
+  .b-pill-init { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.45); color: #bae6fd; }
+  .board-arenas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+  }
+  @media (max-width: 820px) {
+    .board-arenas { grid-template-columns: 1fr; }
+  }
+  .arena-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(0,0,0,0.22);
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .arena-hdr {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-3);
+    display: flex;
+    justify-content: space-between;
+  }
+  .arena-lane {
+    min-height: 98px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 6px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.018);
+  }
+  .arena-sep {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  }
+  .b-unit {
+    position: relative;
+    width: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    transition: transform 0.14s ease;
+  }
+  .b-unit.exhausted .b-unit-img {
+    transform: rotate(6deg);
+    opacity: 0.72;
+  }
+  .b-unit-img {
+    width: 64px;
+    height: 89px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: var(--surface-2);
+    display: block;
+  }
+  .b-unit.p1 .b-unit-img { border-color: rgba(30, 168, 80, 0.55); }
+  .b-unit.p2 .b-unit-img { border-color: rgba(37, 137, 245, 0.55); }
+  .b-unit-fallback {
+    width: 64px;
+    height: 89px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 10px;
+    padding: 5px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-2);
+  }
+  .b-dmg-badge {
+    position: absolute;
+    top: -5px;
+    right: 0;
+    background: #dc2626;
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 999px;
+    border: 1.5px solid #16181e;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.55);
+  }
+  .b-stat-badge {
+    position: absolute;
+    top: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(12, 14, 18, 0.92);
+    color: #eef1f5;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid rgba(255,255,255,0.22);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .b-tok-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+    margin-top: 2px;
+  }
+  .b-tok {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.08);
+    color: var(--text-2);
+  }
+  .b-tok.sh { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; }
+  .b-tok.exp { background: rgba(34, 197, 94, 0.22); color: #86efac; }
+  .b-tok.wk { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+  .b-tok.sent { background: rgba(245, 185, 66, 0.22); color: #fde68a; }
+  .b-tok.upg { background: rgba(168, 85, 247, 0.22); color: #e9d5ff; max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .board-log-strip {
+    border-top: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    font-size: 11.5px;
+  }
+  .b-act-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-2);
+  }
+  .b-act-chip.p1 { border-left: 2.5px solid var(--p1); }
+  .b-act-chip.p2 { border-left: 2.5px solid var(--p2); }
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="nav-inner">
+    <a class="nav-back" href="index.html">← All matches</a>
+    <div class="nav-brand" id="navMeta"></div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- MATCH HEADER -->
+  <div class="card match-header" id="matchHeader"></div>
+  <div id="hookNotice"></div>
+
+  <!-- 2-COL MATCH CENTER -->
+  <div class="main-grid">
+    <!-- LEFT COLUMN: TOP STATS + TEMPO -->
+    <div>
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Top stats</h2>
+        </div>
+        <div class="card-body" id="topStatsBody"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Base HP momentum</h2>
+        </div>
+        <div class="card-body" id="tempoChart"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <h2 class="card-title">Resources per turn</h2>
+          <div class="res-mode-wrap" id="resModeToggle">
+            <button type="button" class="res-mode-btn active" data-rmode="total">Total</button>
+            <button type="button" class="res-mode-btn" data-rmode="spent">Spent</button>
+          </div>
+        </div>
+        <div class="card-body" id="resChart"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: CARD OF THE MATCH + TIMELINE -->
+    <div>
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Top performers</h2>
+        </div>
+        <div class="award-list" id="awards"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Match events</h2>
+          <span style="font-size:12px;color:var(--text-3);" id="tlPlayers"></span>
+        </div>
+        <div class="card-body" style="padding-top:10px;padding-bottom:10px;">
+          <div class="tl-wrap" id="timeline"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROUND-BY-ROUND BOARD REPLAY -->
+  <div class="card" id="boardReplayCard" style="margin-top:16px;">
+    <div class="card-head" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <div>
+        <h2 class="card-title">Round-by-Round Board Replay</h2>
+        <span style="font-size:11.5px;color:var(--text-3);" id="boardMetaSub">End-of-round board state · Damage badges, attack arrows, leader abilities, resources &amp; credits</span>
+      </div>
+      <div class="board-ctrl-bar" id="boardCtrlBar"></div>
+    </div>
+    <div id="boardReplayBody"></div>
+  </div>
+
+  <!-- FULL BOX SCORE -->
+  <div class="card" style="margin-top:16px;">
+    <div class="card-head">
+      <h2 class="card-title">Card ratings &amp; impact</h2>
+      <div class="pills" id="filterPills"></div>
+    </div>
+    <div class="table-scroll">
+      <table class="box">
+        <thead>
+          <tr>
+            <th data-sort="name">Card</th>
+            <th data-sort="res_spent">Res</th>
+            <th data-sort="played">Pl / Res</th>
+            <th data-sort="base_dmg">Base</th>
+            <th data-sort="unit_rem_dmg">Unit / Rem</th>
+            <th data-sort="kills">Kills</th>
+            <th data-sort="total_healed">Heal</th>
+            <th data-sort="friendly_pen">Self-Dmg</th>
+            <th data-sort="utility_pts">Utility</th>
+            <th data-sort="impact">Impact ▼</th>
+            <th data-sort="eff">Pts / R</th>
+          </tr>
+        </thead>
+        <tbody id="cardTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FORMULA & WEIGHTS LEGEND -->
+  <div class="card" style="margin-top:16px;">
+    <div class="card-head">
+      <h2 class="card-title">Scoring model</h2>
+    </div>
+    <div class="card-body">
+      <div class="legend-grid" id="legendGrid"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const MATCH = {"match_id": "81824f41-0300-425e-b92b-8ad13dab6d1d", "played_at": "2026-12-14 21:32", "profile": "cousin", "series_label": "Cousin Series", "p1_name": "Romén", "p2_name": "Marcelo", "winner_side": "p2", "winner_name": "Marcelo", "first_player": "Marcelo", "rounds": 12, "p1_deck": "Force Throw", "p2_deck": "Anakin Skywalker", "p1_leader": {"name": "Quinlan Vos", "img": "assets/twi018_9cc00d88.webp", "back_img": "assets/twi018_back_48811e8e.webp", "deploy_round": 4}, "p1_base": {"name": "Tarkintown", "max_hp": 25, "remaining_hp": 0}, "p2_leader": {"name": "Anakin Skywalker", "img": "assets/ts26002_59dea3c9.webp", "back_img": "assets/ts26002_back_827c6440.webp", "deploy_round": 4}, "p2_base": {"name": "Origin Tree", "max_hp": 30, "remaining_hp": 2}, "top_stats": {"damage_share": {"p1": 56, "p2": 44}, "rows": [{"label": "Total damage", "p1": 93, "p2": 74}, {"label": "Base damage", "p1": 36, "p2": 25}, {"label": "Unit & removal damage", "p1": 57, "p2": 49}, {"label": "Ground arena damage", "p1": 63, "p2": 74}, {"label": "Space arena damage", "p1": 26, "p2": 0}, {"label": "Cards played", "p1": 14, "p2": 14}, {"label": "Units played", "p1": 10, "p2": 14}, {"label": "Events played", "p1": 4, "p2": 0}, {"label": "Units defeated", "p1": 14, "p2": 9}, {"label": "Shields broken", "p1": 0, "p2": 0}, {"label": "Base HP restored", "p1": 0, "p2": 8}, {"label": "Resources spent", "p1": 57, "p2": 56}, {"label": "Initiative share", "p1": "50%", "p2": "50%"}]}, "tempo_curve": [{"round": 1, "my_hp": 25, "opp_hp": 30, "my_unspent_resources": 0, "opp_unspent_resources": 0, "my_total_resources": 2, "opp_total_resources": 2, "my_spent_resources": 2, "opp_spent_resources": 2, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative_start": false}, {"round": 2, "my_hp": 24, "opp_hp": 30, "my_unspent_resources": 0, "opp_unspent_resources": 0, "my_total_resources": 3, "opp_total_resources": 3, "my_spent_resources": 3, "opp_spent_resources": 3, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative_start": true}, {"round": 3, "my_hp": 24, "opp_hp": 30, "my_unspent_resources": 1, "opp_unspent_resources": 0, "my_total_resources": 4, "opp_total_resources": 4, "my_spent_resources": 3, "opp_spent_resources": 4, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative_start": true}, {"round": 4, "my_hp": 24, "opp_hp": 24, "my_unspent_resources": 4, "opp_unspent_resources": 0, "my_total_resources": 5, "opp_total_resources": 5, "my_spent_resources": 1, "opp_spent_resources": 5, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative_start": true}, {"round": 5, "my_hp": 24, "opp_hp": 21, "my_unspent_resources": 1, "opp_unspent_resources": 0, "my_total_resources": 6, "opp_total_resources": 6, "my_spent_resources": 5, "opp_spent_resources": 6, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative_start": false}, {"round": 6, "my_hp": 18, "opp_hp": 18, "my_unspent_resources": 1, "opp_unspent_resources": 3, "my_total_resources": 7, "opp_total_resources": 7, "my_spent_resources": 6, "opp_spent_resources": 4, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative_start": false}, {"round": 7, "my_hp": 18, "opp_hp": 15, "my_unspent_resources": 2, "opp_unspent_resources": 0, "my_total_resources": 8, "opp_total_resources": 7, "my_spent_resources": 6, "opp_spent_resources": 7, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative_start": true}, {"round": 8, "my_hp": 18, "opp_hp": 12, "my_unspent_resources": 2, "opp_unspent_resources": 3, "my_total_resources": 9, "opp_total_resources": 8, "my_spent_resources": 7, "opp_spent_resources": 5, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative_start": true}, {"round": 9, "my_hp": 16, "opp_hp": 14, "my_unspent_resources": 1, "opp_unspent_resources": 1, "my_total_resources": 10, "opp_total_resources": 9, "my_spent_resources": 9, "opp_spent_resources": 8, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative_start": true}, {"round": 10, "my_hp": 9, "opp_hp": 5, "my_unspent_resources": 3, "opp_unspent_resources": 7, "my_total_resources": 10, "opp_total_resources": 10, "my_spent_resources": 7, "opp_spent_resources": 3, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative_start": false}, {"round": 11, "my_hp": 9, "opp_hp": 2, "my_unspent_resources": 3, "opp_unspent_resources": 1, "my_total_resources": 11, "opp_total_resources": 10, "my_spent_resources": 8, "opp_spent_resources": 9, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative_start": false}, {"round": 12, "my_hp": 0, "opp_hp": 2, "my_unspent_resources": 12, "opp_unspent_resources": 11, "my_total_resources": 12, "opp_total_resources": 11, "my_spent_resources": 0, "opp_spent_resources": 0, "my_initiative_start": false}], "round_timeline": [{"round": 0, "my_played": [], "opp_played": [], "my_leader_deployed": false, "opp_leader_deployed": false}, {"round": 1, "my_played": [{"name": "Spark of Rebellion", "set_code": "SOR_200", "img": "assets/sor200_afab378b.webp", "back_img": "", "is_leader": false}], "opp_played": [{"name": "R2-D2", "set_code": "IC27_186", "img": "assets/ic27186_d1b61e23.webp", "back_img": "", "is_leader": false}, {"name": "Ant Droid", "set_code": "ASH_116", "img": "assets/ash116_c99e39ad.webp", "back_img": "", "is_leader": false}], "my_leader_deployed": false, "opp_leader_deployed": false}, {"round": 2, "my_played": [{"name": "Cassian Andor", "set_code": "SHD_148", "img": "assets/shd148_44ed3d4e.webp", "back_img": "", "is_leader": false}], "opp_played": [{"name": "Village Protectors", "set_code": "SHD_043", "img": "assets/shd043_960226d2.webp", "back_img": "", "is_leader": false}], "my_leader_deployed": false, "opp_leader_deployed": false}, {"round": 3, "my_played": [{"name": "Red Five", "set_code": "JTL_151", "img": "assets/jtl151_5fe7d651.webp", "back_img": "", "is_leader": false}], "opp_played": [{"name": "Cobb Vanth", "set_code": "ASH_060", "img": "assets/ash060_87c611ef.webp", "back_img": "", "is_leader": false}], "my_leader_deployed": false, "opp_leader_deployed": false}, {"round": 4, "my_played": [{"name": "Force Throw", "set_code": "SOR_167", "img": "assets/sor167_111c896f.webp", "back_img": "", "is_leader": false}, {"name": "Quinlan Vos", "set_code": "TWI_018", "img": "assets/twi018_9cc00d88.webp", "back_img": "assets/twi018_back_48811e8e.webp", "is_leader": true, "deployed": true}], "opp_played": [{"name": "Anakin Skywalker", "set_code": "ASH_255", "img": "assets/ash255_c2b9a1bd.webp", "back_img": "", "is_leader": false}, {"name": "Anakin Skywalker", "set_code": "TS26_002", "img": "assets/ts26002_59dea3c9.webp", "back_img": "assets/ts26002_back_827c6440.webp", "is_leader": true, "deployed": true}], "my_leader_deployed": true, "opp_leader_deployed": true}, {"round": 5, "my_played": [{"name": "K-2SO", "set_code": "LAW_079", "img": "assets/law079_3a71ba01.webp", "back_img": "", "is_leader": false}], "opp_played": [{"name": "Hunter", "set_code": "HMW_035", "img": "assets/hmw035_47b5b386.webp", "back_img": "", "is_leader": false}], "my_leader_deployed": false, "opp_leader_deployed": false}, {"round": 6, "my_played": [{"name": "Depa Billaba", "set_code": "LOF_199", "img": "assets/lof199_ff089f80.webp", "back_img": "", "is_leader": false}], "opp_played": [{"name": "Village Protectors", "set_code": "SHD_043", "img": "assets/shd043_960226d2.webp", "back_img": "", "is_leader": false}, {"name": "Han Solo", "set_code": "LAW_037", "img": "assets/law037_28c16ae0.webp", "back_img": "", "is_leader": false}], "my_leader_deployed": false, "opp_leader_deployed": false}, {"round": 7, "my_played": [{"name": "Depa Billaba", "set_code": "LOF_199", "img": "assets/lof199_ff089f80.webp", "back_img": "", "is_leader": false}], "opp_played": [{"name": "Hunter", "set_code": "HMW_035", "img": "assets/hmw035_47b5b386.webp", "back_img": "", "is_leader": false}, {"name": "Ant Droid", "set_code": "ASH_116", "img": "assets/ash116_c99e39ad.webp", "back_img": "", "is_leader": false}], "my_leader_deployed": false, "opp_leader_deployed": false}, {"round": 8, "my_played": [{"name": "Han Solo", "set_code": "SOR_198", "img": "assets/sor198_fbf4726c.webp", "back_img": "", "is_leader": false}], "opp_played": [{"name": "Queen Amidala", "set_code": "SEC_101", "img": "assets/sec101_828cbab6.webp", "back_img": "", "is_leader": false}], "my_leader_deployed": false, "opp_leader_deployed": false}, {"round": 9, "my_played": [{"name": "Depa Billaba", "set_code": "LOF_199", "img": "assets/lof199_ff089f80.webp", "back_img": "", "is_leader": false}, {"name": "Sabine's Masterpiece", "set_code": "JTL_250", "img": "assets/jtl250_b8471dba.webp", "back_img": "", "is_leader": false}], "opp_played": [{"name": "Redemption", "set_code": "SOR_052", "img": "assets/sor052_4de3b633.webp", "back_img": "", "is_leader": false}], "my_leader_deployed": false, "opp_leader_deployed": false}, {"round": 10, "my_played": [{"name": "Spark of Rebellion", "set_code": "SOR_200", "img": "assets/sor200_afab378b.webp", "back_img": "", "is_leader": false}, {"name": "Cassian Andor", "set_code": "SHD_148", "img": "assets/shd148_44ed3d4e.webp", "back_img": "", "is_leader": false}], "opp_played": [{"name": "Latts Razzi", "set_code": "LAW_039", "img": "assets/law039_93a7b2e9.webp", "back_img": "", "is_leader": false}], "my_leader_deployed": false, "opp_leader_deployed": false}, {"round": 11, "my_played": [{"name": "Waylay", "set_code": "TWI_226", "img": "assets/twi226_f9971473.webp", "back_img": "", "is_leader": false}, {"name": "Cassian Andor", "set_code": "SHD_148", "img": "assets/shd148_44ed3d4e.webp", "back_img": "", "is_leader": false}], "opp_played": [{"name": "Bo-Katan Kryze", "set_code": "SEC_051", "img": "assets/sec051_5f3a6790.webp", "back_img": "", "is_leader": false}], "my_leader_deployed": false, "opp_leader_deployed": false}, {"round": 12, "my_played": [], "opp_played": [], "my_leader_deployed": false, "opp_leader_deployed": false}], "board_snapshots": [{"round": 1, "my_hp": 25, "my_max_hp": 25, "opp_hp": 30, "opp_max_hp": 30, "my_resources": 2, "opp_resources": 2, "my_unspent_resources": 0, "opp_unspent_resources": 0, "my_spent_resources": 2, "opp_spent_resources": 2, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative": false, "my_leader": {"name": "Quinlan Vos", "set_code": "TWI_018", "deployed": false, "exhausted": false, "deployed_this_round": false, "img": "assets/twi018_9cc00d88.webp", "back_img": "assets/twi018_back_48811e8e.webp"}, "opp_leader": {"name": "Anakin Skywalker", "set_code": "TS26_002", "deployed": false, "exhausted": true, "deployed_this_round": false, "img": "assets/ts26002_59dea3c9.webp", "back_img": "assets/ts26002_back_827c6440.webp"}, "my_ground": [], "my_space": [], "opp_ground": [{"uuid": "Card_382", "name": "R2-D2", "set_code": "IC27_186", "id": "9568000754", "power": 1, "hp": 4, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/ic27186_d1b61e23.webp", "back_img": ""}, {"uuid": "Card_216", "name": "Ant Droid", "set_code": "ASH_116", "id": "4461332466", "power": 1, "hp": 2, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/ash116_c99e39ad.webp", "back_img": ""}], "opp_space": [], "attacks": [], "leader_abilities": [{"side": "p2", "name": "Anakin Skywalker", "set_code": "TS26_002"}], "my_played": [{"name": "Spark of Rebellion", "set_code": "SOR_200", "id": "2050990622"}], "opp_played": [{"name": "R2-D2", "set_code": "IC27_186", "id": "9568000754"}, {"name": "Ant Droid", "set_code": "ASH_116", "id": "4461332466"}]}, {"round": 2, "my_hp": 24, "my_max_hp": 25, "opp_hp": 30, "opp_max_hp": 30, "my_resources": 3, "opp_resources": 3, "my_unspent_resources": 0, "opp_unspent_resources": 0, "my_spent_resources": 3, "opp_spent_resources": 3, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative": true, "my_leader": {"name": "Quinlan Vos", "set_code": "TWI_018", "deployed": false, "exhausted": false, "deployed_this_round": false, "img": "assets/twi018_9cc00d88.webp", "back_img": "assets/twi018_back_48811e8e.webp"}, "opp_leader": {"name": "Anakin Skywalker", "set_code": "TS26_002", "deployed": false, "exhausted": false, "deployed_this_round": false, "img": "assets/ts26002_59dea3c9.webp", "back_img": "assets/ts26002_back_827c6440.webp"}, "my_ground": [{"uuid": "Card_322", "name": "Cassian Andor", "set_code": "SHD_148", "id": "6234506067", "power": 3, "hp": 5, "damage": 1, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/shd148_44ed3d4e.webp", "back_img": ""}], "my_space": [], "opp_ground": [{"uuid": "Card_382", "name": "R2-D2", "set_code": "IC27_186", "id": "9568000754", "power": 1, "hp": 4, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/ic27186_d1b61e23.webp", "back_img": ""}, {"uuid": "Card_54", "name": "Village Protectors", "set_code": "SHD_043", "id": "1747533523", "power": 2, "hp": 2, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": true, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/shd043_960226d2.webp", "back_img": ""}, {"uuid": "Card_216", "name": "Ant Droid", "set_code": "ASH_116", "id": "4461332466", "power": 1, "hp": 2, "damage": 2, "exhausted": false, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/ash116_c99e39ad.webp", "back_img": ""}], "opp_space": [], "attacks": [{"attacker_uuid": "Card_382", "attacker_name": "R2-D2", "attacker_set_code": "IC27_186", "attacker_side": "p2", "attacker_arena": "ground", "attacker_power": 1, "target_uuid": "base", "target_name": "Base", "target_is_base": true, "target_side": "p1", "target_arena": "base"}], "leader_abilities": [], "my_played": [{"name": "Cassian Andor", "set_code": "SHD_148", "id": "6234506067"}], "opp_played": [{"name": "Village Protectors", "set_code": "SHD_043", "id": "1747533523"}]}, {"round": 3, "my_hp": 24, "my_max_hp": 25, "opp_hp": 30, "opp_max_hp": 30, "my_resources": 4, "opp_resources": 4, "my_unspent_resources": 1, "opp_unspent_resources": 0, "my_spent_resources": 3, "opp_spent_resources": 4, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative": true, "my_leader": {"name": "Quinlan Vos", "set_code": "TWI_018", "deployed": false, "exhausted": true, "deployed_this_round": false, "img": "assets/twi018_9cc00d88.webp", "back_img": "assets/twi018_back_48811e8e.webp"}, "opp_leader": {"name": "Anakin Skywalker", "set_code": "TS26_002", "deployed": false, "exhausted": false, "deployed_this_round": false, "img": "assets/ts26002_59dea3c9.webp", "back_img": "assets/ts26002_back_827c6440.webp"}, "my_ground": [{"uuid": "Card_322", "name": "Cassian Andor", "set_code": "SHD_148", "id": "6234506067", "power": 3, "hp": 5, "damage": 4, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/shd148_44ed3d4e.webp", "back_img": ""}], "my_space": [{"uuid": "Card_306", "name": "Red Five", "set_code": "JTL_151", "id": "8500401413", "power": 3, "hp": 4, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/jtl151_5fe7d651.webp", "back_img": ""}], "opp_ground": [{"uuid": "Card_382", "name": "R2-D2", "set_code": "IC27_186", "id": "9568000754", "power": 1, "hp": 4, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/ic27186_d1b61e23.webp", "back_img": ""}, {"uuid": "Card_318", "name": "Cobb Vanth", "set_code": "ASH_060", "id": "2100091585", "power": 2, "hp": 6, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/ash060_87c611ef.webp", "back_img": ""}, {"uuid": "Card_54", "name": "Village Protectors", "set_code": "SHD_043", "id": "1747533523", "power": 2, "hp": 2, "damage": 2, "exhausted": false, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": true, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/shd043_960226d2.webp", "back_img": ""}], "opp_space": [], "attacks": [{"attacker_uuid": "Card_382", "attacker_name": "R2-D2", "attacker_set_code": "IC27_186", "attacker_side": "p2", "attacker_arena": "ground", "attacker_power": 1, "target_uuid": "Card_322", "target_name": "Cassian Andor", "target_is_base": false, "target_side": "p1", "target_arena": "ground"}], "leader_abilities": [{"side": "p1", "name": "Quinlan Vos", "set_code": "TWI_018"}], "my_played": [{"name": "Red Five", "set_code": "JTL_151", "id": "8500401413"}], "opp_played": [{"name": "Cobb Vanth", "set_code": "ASH_060", "id": "2100091585"}]}, {"round": 4, "my_hp": 24, "my_max_hp": 25, "opp_hp": 24, "opp_max_hp": 30, "my_resources": 5, "opp_resources": 5, "my_unspent_resources": 4, "opp_unspent_resources": 0, "my_spent_resources": 1, "opp_spent_resources": 5, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative": true, "my_leader": {"name": "Quinlan Vos", "set_code": "TWI_018", "deployed": true, "exhausted": true, "deployed_this_round": true, "img": "assets/twi018_9cc00d88.webp", "back_img": "assets/twi018_back_48811e8e.webp"}, "opp_leader": {"name": "Anakin Skywalker", "set_code": "TS26_002", "deployed": true, "exhausted": true, "deployed_this_round": true, "img": "assets/ts26002_59dea3c9.webp", "back_img": "assets/ts26002_back_827c6440.webp"}, "my_ground": [{"uuid": "Card_322", "name": "Cassian Andor", "set_code": "SHD_148", "id": "6234506067", "power": 3, "hp": 5, "damage": 5, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/shd148_44ed3d4e.webp", "back_img": ""}, {"uuid": "Card_394", "name": "Quinlan Vos", "set_code": "TWI_018", "id": "2358113881", "power": 3, "hp": 7, "damage": 7, "exhausted": false, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": false, "is_token": false, "is_leader": true, "upgrades": [], "img": "assets/twi018_back_48811e8e.webp", "back_img": "assets/twi018_9cc00d88.webp"}], "my_space": [{"uuid": "Card_306", "name": "Red Five", "set_code": "JTL_151", "id": "8500401413", "power": 3, "hp": 4, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/jtl151_5fe7d651.webp", "back_img": ""}], "opp_ground": [{"uuid": "Card_418", "name": "Anakin Skywalker", "set_code": "TS26_002", "id": "4956378430", "power": 4, "hp": 5, "damage": 3, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": true, "is_token": false, "is_leader": true, "upgrades": [], "img": "assets/ts26002_back_827c6440.webp", "back_img": "assets/ts26002_59dea3c9.webp"}, {"uuid": "Card_173", "name": "Anakin Skywalker", "set_code": "ASH_255", "id": "6510578496", "power": 6, "hp": 4, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/ash255_c2b9a1bd.webp", "back_img": ""}, {"uuid": "Card_382", "name": "R2-D2", "set_code": "IC27_186", "id": "9568000754", "power": 1, "hp": 4, "damage": 4, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/ic27186_d1b61e23.webp", "back_img": ""}, {"uuid": "Card_318", "name": "Cobb Vanth", "set_code": "ASH_060", "id": "2100091585", "power": 4, "hp": 6, "damage": 6, "exhausted": false, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/ash060_87c611ef.webp", "back_img": ""}], "opp_space": [], "attacks": [{"attacker_uuid": "Card_382", "attacker_name": "R2-D2", "attacker_set_code": "IC27_186", "attacker_side": "p2", "attacker_arena": "ground", "attacker_power": 1, "target_uuid": "Card_322", "target_name": "Cassian Andor", "target_is_base": false, "target_side": "p1", "target_arena": "ground"}, {"attacker_uuid": "Card_306", "attacker_name": "Red Five", "attacker_set_code": "JTL_151", "attacker_side": "p1", "attacker_arena": "space", "attacker_power": 3, "target_uuid": "base", "target_name": "Base", "target_is_base": true, "target_side": "p2", "target_arena": "base"}, {"attacker_uuid": "Card_418", "attacker_name": "Anakin Skywalker", "attacker_set_code": "TS26_002", "attacker_side": "p2", "attacker_arena": "ground", "attacker_power": 4, "target_uuid": "Card_394", "target_name": "Quinlan Vos", "target_is_base": false, "target_side": "p1", "target_arena": "ground"}], "leader_abilities": [], "my_played": [{"name": "Force Throw", "set_code": "SOR_167", "id": "1705806419"}], "opp_played": [{"name": "Anakin Skywalker", "set_code": "ASH_255", "id": "6510578496"}]}, {"round": 5, "my_hp": 24, "my_max_hp": 25, "opp_hp": 21, "opp_max_hp": 30, "my_resources": 6, "opp_resources": 6, "my_unspent_resources": 1, "opp_unspent_resources": 0, "my_spent_resources": 5, "opp_spent_resources": 6, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative": false, "my_leader": {"name": "Quinlan Vos", "set_code": "TWI_018", "deployed": true, "exhausted": true, "deployed_this_round": false, "img": "assets/twi018_9cc00d88.webp", "back_img": "assets/twi018_back_48811e8e.webp"}, "opp_leader": {"name": "Anakin Skywalker", "set_code": "TS26_002", "deployed": true, "exhausted": true, "deployed_this_round": false, "img": "assets/ts26002_59dea3c9.webp", "back_img": "assets/ts26002_back_827c6440.webp"}, "my_ground": [{"uuid": "Card_189", "name": "K-2SO", "set_code": "LAW_079", "id": "6386443776", "power": 3, "hp": 5, "damage": 5, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/law079_3a71ba01.webp", "back_img": ""}], "my_space": [{"uuid": "Card_306", "name": "Red Five", "set_code": "JTL_151", "id": "8500401413", "power": 3, "hp": 4, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/jtl151_5fe7d651.webp", "back_img": ""}], "opp_ground": [{"uuid": "Card_173", "name": "Anakin Skywalker", "set_code": "ASH_255", "id": "6510578496", "power": 6, "hp": 4, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/ash255_c2b9a1bd.webp", "back_img": ""}, {"uuid": "Card_338", "name": "Hunter", "set_code": "HMW_035", "id": "7017880281", "power": 4, "hp": 7, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/hmw035_47b5b386.webp", "back_img": ""}, {"uuid": "Card_418", "name": "Anakin Skywalker", "set_code": "TS26_002", "id": "4956378430", "power": 4, "hp": 5, "damage": 5, "exhausted": false, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": true, "is_token": false, "is_leader": true, "upgrades": [], "img": "assets/ts26002_back_827c6440.webp", "back_img": "assets/ts26002_59dea3c9.webp"}], "opp_space": [], "attacks": [{"attacker_uuid": "Card_189", "attacker_name": "K-2SO", "attacker_set_code": "LAW_079", "attacker_side": "p1", "attacker_arena": "ground", "attacker_power": 3, "target_uuid": "Card_418", "target_name": "Anakin Skywalker", "target_is_base": false, "target_side": "p2", "target_arena": "ground"}], "leader_abilities": [], "my_played": [{"name": "K-2SO", "set_code": "LAW_079", "id": "6386443776"}], "opp_played": [{"name": "Hunter", "set_code": "HMW_035", "id": "7017880281"}]}, {"round": 6, "my_hp": 18, "my_max_hp": 25, "opp_hp": 18, "opp_max_hp": 30, "my_resources": 7, "opp_resources": 7, "my_unspent_resources": 1, "opp_unspent_resources": 3, "my_spent_resources": 6, "opp_spent_resources": 4, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative": false, "my_leader": {"name": "Quinlan Vos", "set_code": "TWI_018", "deployed": true, "exhausted": true, "deployed_this_round": false, "img": "assets/twi018_9cc00d88.webp", "back_img": "assets/twi018_back_48811e8e.webp"}, "opp_leader": {"name": "Anakin Skywalker", "set_code": "TS26_002", "deployed": true, "exhausted": true, "deployed_this_round": false, "img": "assets/ts26002_59dea3c9.webp", "back_img": "assets/ts26002_back_827c6440.webp"}, "my_ground": [{"uuid": "Card_52", "name": "Depa Billaba", "set_code": "LOF_199", "id": "7529152088", "power": 5, "hp": 7, "damage": 7, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/lof199_ff089f80.webp", "back_img": ""}], "my_space": [{"uuid": "Card_306", "name": "Red Five", "set_code": "JTL_151", "id": "8500401413", "power": 3, "hp": 4, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/jtl151_5fe7d651.webp", "back_img": ""}], "opp_ground": [{"uuid": "Card_56", "name": "Village Protectors", "set_code": "SHD_043", "id": "1747533523", "power": 2, "hp": 2, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": true, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/shd043_960226d2.webp", "back_img": ""}, {"uuid": "Card_87", "name": "Han Solo", "set_code": "LAW_037", "id": "3470070405", "power": 1, "hp": 1, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/law037_28c16ae0.webp", "back_img": ""}, {"uuid": "Card_173", "name": "Anakin Skywalker", "set_code": "ASH_255", "id": "6510578496", "power": 6, "hp": 4, "damage": 4, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/ash255_c2b9a1bd.webp", "back_img": ""}, {"uuid": "Card_338", "name": "Hunter", "set_code": "HMW_035", "id": "7017880281", "power": 4, "hp": 7, "damage": 7, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/hmw035_47b5b386.webp", "back_img": ""}], "opp_space": [], "attacks": [{"attacker_uuid": "Card_306", "attacker_name": "Red Five", "attacker_set_code": "JTL_151", "attacker_side": "p1", "attacker_arena": "space", "attacker_power": 3, "target_uuid": "base", "target_name": "Base", "target_is_base": true, "target_side": "p2", "target_arena": "base"}], "leader_abilities": [], "my_played": [{"name": "Depa Billaba", "set_code": "LOF_199", "id": "7529152088"}], "opp_played": [{"name": "Village Protectors", "set_code": "SHD_043", "id": "1747533523"}, {"name": "Han Solo", "set_code": "LAW_037", "id": "3470070405"}]}, {"round": 7, "my_hp": 18, "my_max_hp": 25, "opp_hp": 15, "opp_max_hp": 30, "my_resources": 8, "opp_resources": 7, "my_unspent_resources": 2, "opp_unspent_resources": 0, "my_spent_resources": 6, "opp_spent_resources": 7, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative": true, "my_leader": {"name": "Quinlan Vos", "set_code": "TWI_018", "deployed": true, "exhausted": false, "deployed_this_round": false, "img": "assets/twi018_9cc00d88.webp", "back_img": "assets/twi018_back_48811e8e.webp"}, "opp_leader": {"name": "Anakin Skywalker", "set_code": "TS26_002", "deployed": true, "exhausted": true, "deployed_this_round": false, "img": "assets/ts26002_59dea3c9.webp", "back_img": "assets/ts26002_back_827c6440.webp"}, "my_ground": [{"uuid": "Card_50", "name": "Depa Billaba", "set_code": "LOF_199", "id": "7529152088", "power": 5, "hp": 7, "damage": 7, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/lof199_ff089f80.webp", "back_img": ""}], "my_space": [{"uuid": "Card_306", "name": "Red Five", "set_code": "JTL_151", "id": "8500401413", "power": 3, "hp": 4, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/jtl151_5fe7d651.webp", "back_img": ""}], "opp_ground": [{"uuid": "Card_87", "name": "Han Solo", "set_code": "LAW_037", "id": "3470070405", "power": 3, "hp": 3, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/law037_28c16ae0.webp", "back_img": ""}, {"uuid": "Card_342", "name": "Hunter", "set_code": "HMW_035", "id": "7017880281", "power": 4, "hp": 7, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/hmw035_47b5b386.webp", "back_img": ""}, {"uuid": "Card_212", "name": "Ant Droid", "set_code": "ASH_116", "id": "4461332466", "power": 1, "hp": 2, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/ash116_c99e39ad.webp", "back_img": ""}, {"uuid": "Card_56", "name": "Village Protectors", "set_code": "SHD_043", "id": "1747533523", "power": 2, "hp": 2, "damage": 2, "exhausted": false, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": true, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/shd043_960226d2.webp", "back_img": ""}], "opp_space": [], "attacks": [{"attacker_uuid": "Card_306", "attacker_name": "Red Five", "attacker_set_code": "JTL_151", "attacker_side": "p1", "attacker_arena": "space", "attacker_power": 3, "target_uuid": "base", "target_name": "Base", "target_is_base": true, "target_side": "p2", "target_arena": "base"}], "leader_abilities": [], "my_played": [{"name": "Depa Billaba", "set_code": "LOF_199", "id": "7529152088"}], "opp_played": [{"name": "Hunter", "set_code": "HMW_035", "id": "7017880281"}, {"name": "Ant Droid", "set_code": "ASH_116", "id": "4461332466"}]}, {"round": 8, "my_hp": 18, "my_max_hp": 25, "opp_hp": 12, "opp_max_hp": 30, "my_resources": 9, "opp_resources": 8, "my_unspent_resources": 2, "opp_unspent_resources": 3, "my_spent_resources": 7, "opp_spent_resources": 5, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative": true, "my_leader": {"name": "Quinlan Vos", "set_code": "TWI_018", "deployed": true, "exhausted": false, "deployed_this_round": false, "img": "assets/twi018_9cc00d88.webp", "back_img": "assets/twi018_back_48811e8e.webp"}, "opp_leader": {"name": "Anakin Skywalker", "set_code": "TS26_002", "deployed": true, "exhausted": true, "deployed_this_round": false, "img": "assets/ts26002_59dea3c9.webp", "back_img": "assets/ts26002_back_827c6440.webp"}, "my_ground": [{"uuid": "Card_27", "name": "Han Solo", "set_code": "SOR_198", "id": "9500514827", "power": 6, "hp": 6, "damage": 5, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/sor198_fbf4726c.webp", "back_img": ""}], "my_space": [{"uuid": "Card_306", "name": "Red Five", "set_code": "JTL_151", "id": "8500401413", "power": 3, "hp": 4, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/jtl151_5fe7d651.webp", "back_img": ""}], "opp_ground": [{"uuid": "Card_342", "name": "Hunter", "set_code": "HMW_035", "id": "7017880281", "power": 4, "hp": 7, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/hmw035_47b5b386.webp", "back_img": ""}, {"uuid": "Card_36", "name": "Queen Amidala", "set_code": "SEC_101", "id": "2638173987", "power": 5, "hp": 3, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/sec101_828cbab6.webp", "back_img": ""}, {"uuid": "Card_1873", "name": "Spy", "set_code": "SEC", "id": "6665455613", "power": 0, "hp": 2, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": true, "is_leader": false, "upgrades": [], "img": "assets/toksecspy_edfc36ab.webp", "back_img": ""}, {"uuid": "Card_1875", "name": "Spy", "set_code": "SEC", "id": "6665455613", "power": 0, "hp": 2, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": true, "is_leader": false, "upgrades": [], "img": "assets/toksecspy_edfc36ab.webp", "back_img": ""}, {"uuid": "Card_87", "name": "Han Solo", "set_code": "LAW_037", "id": "3470070405", "power": 3, "hp": 3, "damage": 3, "exhausted": false, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/law037_28c16ae0.webp", "back_img": ""}, {"uuid": "Card_212", "name": "Ant Droid", "set_code": "ASH_116", "id": "4461332466", "power": 1, "hp": 2, "damage": 2, "exhausted": false, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/ash116_c99e39ad.webp", "back_img": ""}], "opp_space": [], "attacks": [{"attacker_uuid": "Card_306", "attacker_name": "Red Five", "attacker_set_code": "JTL_151", "attacker_side": "p1", "attacker_arena": "space", "attacker_power": 3, "target_uuid": "base", "target_name": "Base", "target_is_base": true, "target_side": "p2", "target_arena": "base"}], "leader_abilities": [], "my_played": [{"name": "Han Solo", "set_code": "SOR_198", "id": "9500514827"}], "opp_played": [{"name": "Queen Amidala", "set_code": "SEC_101", "id": "2638173987"}]}, {"round": 9, "my_hp": 16, "my_max_hp": 25, "opp_hp": 14, "opp_max_hp": 30, "my_resources": 10, "opp_resources": 9, "my_unspent_resources": 1, "opp_unspent_resources": 1, "my_spent_resources": 9, "opp_spent_resources": 8, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative": true, "my_leader": {"name": "Quinlan Vos", "set_code": "TWI_018", "deployed": true, "exhausted": true, "deployed_this_round": false, "img": "assets/twi018_9cc00d88.webp", "back_img": "assets/twi018_back_48811e8e.webp"}, "opp_leader": {"name": "Anakin Skywalker", "set_code": "TS26_002", "deployed": true, "exhausted": false, "deployed_this_round": false, "img": "assets/ts26002_59dea3c9.webp", "back_img": "assets/ts26002_back_827c6440.webp"}, "my_ground": [{"uuid": "Card_27", "name": "Han Solo", "set_code": "SOR_198", "id": "9500514827", "power": 6, "hp": 6, "damage": 6, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/sor198_fbf4726c.webp", "back_img": ""}, {"uuid": "Card_48", "name": "Depa Billaba", "set_code": "LOF_199", "id": "7529152088", "power": 5, "hp": 7, "damage": 7, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/lof199_ff089f80.webp", "back_img": ""}], "my_space": [{"uuid": "Card_306", "name": "Red Five", "set_code": "JTL_151", "id": "8500401413", "power": 3, "hp": 4, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/jtl151_5fe7d651.webp", "back_img": ""}, {"uuid": "Card_133", "name": "Sabine's Masterpiece", "set_code": "JTL_250", "id": "7325248681", "power": 3, "hp": 3, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/jtl250_b8471dba.webp", "back_img": ""}], "opp_ground": [{"uuid": "Card_36", "name": "Queen Amidala", "set_code": "SEC_101", "id": "2638173987", "power": 5, "hp": 3, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/sec101_828cbab6.webp", "back_img": ""}, {"uuid": "Card_1873", "name": "Spy", "set_code": "SEC", "id": "6665455613", "power": 0, "hp": 2, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": true, "is_leader": false, "upgrades": [], "img": "assets/toksecspy_edfc36ab.webp", "back_img": ""}, {"uuid": "Card_1875", "name": "Spy", "set_code": "SEC", "id": "6665455613", "power": 0, "hp": 2, "damage": 2, "exhausted": false, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": false, "is_token": true, "is_leader": false, "upgrades": [], "img": "assets/toksecspy_edfc36ab.webp", "back_img": ""}, {"uuid": "Card_342", "name": "Hunter", "set_code": "HMW_035", "id": "7017880281", "power": 4, "hp": 7, "damage": 7, "exhausted": false, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/hmw035_47b5b386.webp", "back_img": ""}], "opp_space": [{"uuid": "Card_355", "name": "Redemption", "set_code": "SOR_052", "id": "3896582249", "power": 6, "hp": 9, "damage": 9, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": true, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/sor052_4de3b633.webp", "back_img": ""}], "attacks": [{"attacker_uuid": "Card_36", "attacker_name": "Queen Amidala", "attacker_set_code": "SEC_101", "attacker_side": "p2", "attacker_arena": "ground", "attacker_power": 5, "target_uuid": "Card_48", "target_name": "Depa Billaba", "target_is_base": false, "target_side": "p1", "target_arena": "ground"}, {"attacker_uuid": "Card_306", "attacker_name": "Red Five", "attacker_set_code": "JTL_151", "attacker_side": "p1", "attacker_arena": "space", "attacker_power": 3, "target_uuid": "Card_355", "target_name": "Redemption", "target_is_base": false, "target_side": "p2", "target_arena": "space"}], "leader_abilities": [], "my_played": [{"name": "Depa Billaba", "set_code": "LOF_199", "id": "7529152088"}, {"name": "Sabine's Masterpiece", "set_code": "JTL_250", "id": "7325248681"}], "opp_played": [{"name": "Redemption", "set_code": "SOR_052", "id": "3896582249"}]}, {"round": 10, "my_hp": 9, "my_max_hp": 25, "opp_hp": 5, "opp_max_hp": 30, "my_resources": 10, "opp_resources": 10, "my_unspent_resources": 3, "opp_unspent_resources": 7, "my_spent_resources": 7, "opp_spent_resources": 3, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative": false, "my_leader": {"name": "Quinlan Vos", "set_code": "TWI_018", "deployed": true, "exhausted": true, "deployed_this_round": false, "img": "assets/twi018_9cc00d88.webp", "back_img": "assets/twi018_back_48811e8e.webp"}, "opp_leader": {"name": "Anakin Skywalker", "set_code": "TS26_002", "deployed": true, "exhausted": false, "deployed_this_round": false, "img": "assets/ts26002_59dea3c9.webp", "back_img": "assets/ts26002_back_827c6440.webp"}, "my_ground": [{"uuid": "Card_330", "name": "Cassian Andor", "set_code": "SHD_148", "id": "6234506067", "power": 3, "hp": 5, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/shd148_44ed3d4e.webp", "back_img": ""}], "my_space": [{"uuid": "Card_306", "name": "Red Five", "set_code": "JTL_151", "id": "8500401413", "power": 3, "hp": 4, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/jtl151_5fe7d651.webp", "back_img": ""}, {"uuid": "Card_133", "name": "Sabine's Masterpiece", "set_code": "JTL_250", "id": "7325248681", "power": 3, "hp": 3, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/jtl250_b8471dba.webp", "back_img": ""}], "opp_ground": [{"uuid": "Card_36", "name": "Queen Amidala", "set_code": "SEC_101", "id": "2638173987", "power": 5, "hp": 3, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/sec101_828cbab6.webp", "back_img": ""}, {"uuid": "Card_1873", "name": "Spy", "set_code": "SEC", "id": "6665455613", "power": 0, "hp": 2, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": true, "is_leader": false, "upgrades": [], "img": "assets/toksecspy_edfc36ab.webp", "back_img": ""}, {"uuid": "Card_268", "name": "Latts Razzi", "set_code": "LAW_039", "id": "3422504128", "power": 3, "hp": 2, "damage": 2, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/law039_93a7b2e9.webp", "back_img": ""}], "opp_space": [], "attacks": [{"attacker_uuid": "Card_133", "attacker_name": "Sabine's Masterpiece", "attacker_set_code": "JTL_250", "attacker_side": "p1", "attacker_arena": "space", "attacker_power": 3, "target_uuid": "base", "target_name": "Base", "target_is_base": true, "target_side": "p2", "target_arena": "base"}, {"attacker_uuid": "Card_306", "attacker_name": "Red Five", "attacker_set_code": "JTL_151", "attacker_side": "p1", "attacker_arena": "space", "attacker_power": 3, "target_uuid": "base", "target_name": "Base", "target_is_base": true, "target_side": "p2", "target_arena": "base"}], "leader_abilities": [], "my_played": [{"name": "Spark of Rebellion", "set_code": "SOR_200", "id": "2050990622"}, {"name": "Cassian Andor", "set_code": "SHD_148", "id": "6234506067"}], "opp_played": [{"name": "Latts Razzi", "set_code": "LAW_039", "id": "3422504128"}]}, {"round": 11, "my_hp": 9, "my_max_hp": 25, "opp_hp": 2, "opp_max_hp": 30, "my_resources": 11, "opp_resources": 10, "my_unspent_resources": 3, "opp_unspent_resources": 1, "my_spent_resources": 8, "opp_spent_resources": 9, "my_credits": 0, "opp_credits": 0, "my_credits_spent": 0, "opp_credits_spent": 0, "my_initiative": false, "my_leader": {"name": "Quinlan Vos", "set_code": "TWI_018", "deployed": true, "exhausted": false, "deployed_this_round": false, "img": "assets/twi018_9cc00d88.webp", "back_img": "assets/twi018_back_48811e8e.webp"}, "opp_leader": {"name": "Anakin Skywalker", "set_code": "TS26_002", "deployed": true, "exhausted": false, "deployed_this_round": false, "img": "assets/ts26002_59dea3c9.webp", "back_img": "assets/ts26002_back_827c6440.webp"}, "my_ground": [{"uuid": "Card_326", "name": "Cassian Andor", "set_code": "SHD_148", "id": "6234506067", "power": 3, "hp": 5, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/shd148_44ed3d4e.webp", "back_img": ""}, {"uuid": "Card_330", "name": "Cassian Andor", "set_code": "SHD_148", "id": "6234506067", "power": 0, "hp": 2, "damage": 2, "exhausted": false, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/shd148_44ed3d4e.webp", "back_img": ""}], "my_space": [{"uuid": "Card_306", "name": "Red Five", "set_code": "JTL_151", "id": "8500401413", "power": 0, "hp": 1, "damage": 0, "exhausted": false, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/jtl151_5fe7d651.webp", "back_img": ""}, {"uuid": "Card_133", "name": "Sabine's Masterpiece", "set_code": "JTL_250", "id": "7325248681", "power": 3, "hp": 3, "damage": 3, "exhausted": false, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": true, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/jtl250_b8471dba.webp", "back_img": ""}], "opp_ground": [{"uuid": "Card_1873", "name": "Spy", "set_code": "SEC", "id": "6665455613", "power": 0, "hp": 2, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": true, "is_leader": false, "upgrades": [], "img": "assets/toksecspy_edfc36ab.webp", "back_img": ""}, {"uuid": "Card_405", "name": "Bo-Katan Kryze", "set_code": "SEC_051", "id": "2959504320", "power": 9, "hp": 9, "damage": 0, "exhausted": true, "shields": 0, "exp": 0, "weakness": 0, "advantage": 0, "defeated": false, "is_sentinel": false, "is_token": false, "is_leader": false, "upgrades": [], "img": "assets/sec051_5f3a6790.webp", "back_img": ""}], "opp_space": [], "attacks": [{"attacker_uuid": "Card_1873", "attacker_name": "Spy", "attacker_set_code": "SEC", "attacker_side": "p2", "attacker_arena": "ground", "attacker_power": 2, "target_uuid": "base", "target_name": "Base", "target_is_base": true, "target_side": "p1", "target_arena": "base"}], "leader_abilities": [], "my_played": [{"name": "Waylay", "set_code": "TWI_226", "id": "7202133736"}, {"name": "Cassian Andor", "set_code": "SHD_148", "id": "6234506067"}], "opp_played": [{"name": "Bo-Katan Kryze", "set_code": "SEC_051", "id": "2959504320"}]}], "credit_img": "assets/namecredit_1143b9c6.webp", "p1_resources_end": 12, "p2_resources_end": 11, "entries": [{"side": "p1", "name": "Quinlan Vos", "role": "Leader", "card_type": "Leader", "set_code": "TWI_018", "img": "assets/twi018_9cc00d88.webp", "back_img": "assets/twi018_back_48811e8e.webp", "printed_cost": 5, "effective_cost": 5, "cost_note": "Deploy 5r", "drawn": 0, "played": 1, "resourced": 0, "play_costs": [], "res_spent": null, "res_exact": false, "cost_known": false, "base_dmg": 0, "unit_dmg": 7, "removal_dmg": 0, "units_defeated": 0, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p1", "name": "Han Solo", "role": "Card", "card_type": "Unit", "set_code": "SOR_198", "img": "assets/sor198_fbf4726c.webp", "back_img": "", "printed_cost": 7, "effective_cost": 7, "cost_note": "7c", "drawn": 2, "played": 1, "resourced": 1, "play_costs": [7], "res_spent": 7, "res_exact": true, "cost_known": true, "base_dmg": 6, "unit_dmg": 7, "removal_dmg": 0, "units_defeated": 3, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [2], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 1, "unit_instances": 1, "survived_end": 0, "surviving_stats": ""}, {"side": "p1", "name": "Depa Billaba", "role": "Card", "card_type": "Unit", "set_code": "LOF_199", "img": "assets/lof199_ff089f80.webp", "back_img": "", "printed_cost": 6, "effective_cost": 6, "cost_note": "6c", "drawn": 3, "played": 3, "resourced": 0, "play_costs": [6, 6, 6], "res_spent": 18, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 24, "removal_dmg": 1, "units_defeated": 3, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 3, "survived_end": 0, "surviving_stats": ""}, {"side": "p1", "name": "Hotshot DL-44 Blaster", "role": "Card", "card_type": "Upgrade", "set_code": "SHD_174", "img": "assets/shd174_d57e9428.webp", "back_img": "", "printed_cost": 1, "effective_cost": 1, "cost_note": "1c", "drawn": 0, "played": 0, "resourced": 0, "play_costs": [], "res_spent": 0, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 0, "removal_dmg": 0, "units_defeated": 0, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p1", "name": "Ezra Bridger", "role": "Card", "card_type": "Unit", "set_code": "SOR_192", "img": "assets/sor192_f9c564e1.webp", "back_img": "", "printed_cost": 3, "effective_cost": 3, "cost_note": "3c", "drawn": 1, "played": 0, "resourced": 1, "play_costs": [], "res_spent": 0, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 0, "removal_dmg": 0, "units_defeated": 0, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p1", "name": "Topple the Summit", "role": "Card", "card_type": "Event", "set_code": "SEC_183", "img": "assets/sec183_281046e9.webp", "back_img": "", "printed_cost": 5, "effective_cost": 5, "cost_note": "5c", "drawn": 1, "played": 0, "resourced": 1, "play_costs": [], "res_spent": 0, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 0, "removal_dmg": 0, "units_defeated": 0, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p1", "name": "Sabine's Masterpiece", "role": "Card", "card_type": "Unit", "set_code": "JTL_250", "img": "assets/jtl250_b8471dba.webp", "back_img": "", "printed_cost": 3, "effective_cost": 3, "cost_note": "3c", "drawn": 2, "played": 1, "resourced": 1, "play_costs": [3], "res_spent": 3, "res_exact": true, "cost_known": true, "base_dmg": 3, "unit_dmg": 1, "removal_dmg": 0, "units_defeated": 0, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 2, "unit_instances": 1, "survived_end": 0, "surviving_stats": ""}, {"side": "p1", "name": "K-2SO", "role": "Card", "card_type": "Unit", "set_code": "SOR_145", "img": "assets/sor145_f4cb7f2d.webp", "back_img": "", "printed_cost": 4, "effective_cost": 4, "cost_note": "4c", "drawn": 2, "played": 0, "resourced": 2, "play_costs": [], "res_spent": 0, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 0, "removal_dmg": 0, "units_defeated": 0, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p1", "name": "Force Throw", "role": "Card", "card_type": "Event", "set_code": "SOR_167", "img": "assets/sor167_111c896f.webp", "back_img": "", "printed_cost": 1, "effective_cost": 1, "cost_note": "1c", "drawn": 1, "played": 1, "resourced": 0, "play_costs": [1], "res_spent": 1, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 0, "removal_dmg": 4, "units_defeated": 1, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [1], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p1", "name": "K-2SO", "role": "Card", "card_type": "Unit", "set_code": "LAW_079", "img": "assets/law079_3a71ba01.webp", "back_img": "", "printed_cost": 5, "effective_cost": 5, "cost_note": "5c", "drawn": 3, "played": 1, "resourced": 0, "play_costs": [5], "res_spent": 5, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 2, "removal_dmg": 0, "units_defeated": 0, "leaders_defeated": 1, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 1, "survived_end": 0, "surviving_stats": ""}, {"side": "p1", "name": "Cassian Andor", "role": "Card", "card_type": "Unit", "set_code": "IC27_114", "img": "assets/ic27114_1ae44bf7.webp", "back_img": "", "printed_cost": 2, "effective_cost": 2, "cost_note": "2c", "drawn": 1, "played": 0, "resourced": 1, "play_costs": [], "res_spent": 0, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 0, "removal_dmg": 0, "units_defeated": 0, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p1", "name": "Punishing One", "role": "Card", "card_type": "Unit", "set_code": "SEC_171", "img": "assets/sec171_8a2287ee.webp", "back_img": "", "printed_cost": 5, "effective_cost": 5, "cost_note": "5c", "drawn": 1, "played": 0, "resourced": 1, "play_costs": [], "res_spent": 0, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 0, "removal_dmg": 0, "units_defeated": 0, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p1", "name": "Red Squadron Y-Wing", "role": "Card", "card_type": "Unit", "set_code": "JTL_149", "img": "assets/jtl149_9ce543db.webp", "back_img": "", "printed_cost": 2, "effective_cost": 2, "cost_note": "2c", "drawn": 1, "played": 0, "resourced": 1, "play_costs": [], "res_spent": 0, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 0, "removal_dmg": 0, "units_defeated": 0, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p1", "name": "Ahsoka Tano", "role": "Card", "card_type": "Unit", "set_code": "JTL_201", "img": "assets/jtl201_ceec430d.webp", "back_img": "", "printed_cost": 4, "effective_cost": 4, "cost_note": "4c", "drawn": 1, "played": 0, "resourced": 0, "play_costs": [], "res_spent": 0, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 0, "removal_dmg": 0, "units_defeated": 0, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p1", "name": "Spark of Rebellion", "role": "Card", "card_type": "Event", "set_code": "SOR_200", "img": "assets/sor200_afab378b.webp", "back_img": "", "printed_cost": 2, "effective_cost": 2, "cost_note": "2c", "drawn": 2, "played": 2, "resourced": 0, "play_costs": [2, 2], "res_spent": 4, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 0, "removal_dmg": 0, "units_defeated": 0, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [1], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p1", "name": "Red Five", "role": "Card", "card_type": "Unit", "set_code": "JTL_151", "img": "assets/jtl151_5fe7d651.webp", "back_img": "", "printed_cost": 3, "effective_cost": 3, "cost_note": "3c", "drawn": 2, "played": 1, "resourced": 0, "play_costs": [3], "res_spent": 3, "res_exact": true, "cost_known": true, "base_dmg": 18, "unit_dmg": 4, "removal_dmg": 0, "units_defeated": 4, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 9, "unit_instances": 1, "survived_end": 1, "surviving_stats": "3/4"}, {"side": "p1", "name": "Cassian Andor", "role": "Card", "card_type": "Unit", "set_code": "SHD_148", "img": "assets/shd148_44ed3d4e.webp", "back_img": "", "printed_cost": 3, "effective_cost": 3, "cost_note": "3c", "drawn": 3, "played": 3, "resourced": 2, "play_costs": [5, 3, 5], "res_spent": 13, "res_exact": true, "cost_known": true, "base_dmg": 9, "unit_dmg": 7, "removal_dmg": 0, "units_defeated": 2, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 8, "rounds_survived": 4, "unit_instances": 3, "survived_end": 1, "surviving_stats": "3/5"}, {"side": "p1", "name": "Waylay", "role": "Card", "card_type": "Event", "set_code": "TWI_226", "img": "assets/twi226_f9971473.webp", "back_img": "", "printed_cost": 3, "effective_cost": 3, "cost_note": "3c", "drawn": 1, "played": 1, "resourced": 0, "play_costs": [3], "res_spent": 3, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 0, "removal_dmg": 0, "units_defeated": 0, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 3, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p1", "name": "Plo Koon", "role": "Card", "card_type": "Unit", "set_code": "TWI_196", "img": "assets/twi196_fb30f4a4.webp", "back_img": "", "printed_cost": 5, "effective_cost": 5, "cost_note": "5c", "drawn": 1, "played": 0, "resourced": 1, "play_costs": [], "res_spent": 0, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 0, "removal_dmg": 0, "units_defeated": 0, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p2", "name": "Anakin Skywalker", "role": "Leader", "card_type": "Leader", "set_code": "TS26_002", "img": "assets/ts26002_59dea3c9.webp", "back_img": "assets/ts26002_back_827c6440.webp", "printed_cost": 5, "effective_cost": 5, "cost_note": "Deploy 5r", "drawn": 0, "played": 1, "resourced": 0, "play_costs": [], "res_spent": null, "res_exact": false, "cost_known": false, "base_dmg": 0, "unit_dmg": 12, "removal_dmg": 0, "units_defeated": 1, "leaders_defeated": 1, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 5, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p2", "name": "Village Protectors", "role": "Card", "card_type": "Unit", "set_code": "SHD_043", "img": "assets/shd043_960226d2.webp", "back_img": "", "printed_cost": 3, "effective_cost": 3, "cost_note": "3c", "drawn": 0, "played": 2, "resourced": 0, "play_costs": [3, 3], "res_spent": 6, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 4, "removal_dmg": 0, "units_defeated": 0, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 4, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 1, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p2", "name": "Latts Razzi", "role": "Card", "card_type": "Unit", "set_code": "LAW_039", "img": "assets/law039_93a7b2e9.webp", "back_img": "", "printed_cost": 3, "effective_cost": 3, "cost_note": "3c", "drawn": 0, "played": 1, "resourced": 0, "play_costs": [3], "res_spent": 3, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 0, "removal_dmg": 0, "units_defeated": 0, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 1, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p2", "name": "Redemption", "role": "Card", "card_type": "Unit", "set_code": "SOR_052", "img": "assets/sor052_4de3b633.webp", "back_img": "", "printed_cost": 8, "effective_cost": 8, "cost_note": "8c", "drawn": 0, "played": 1, "resourced": 0, "play_costs": [8], "res_spent": 8, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 0, "removal_dmg": 0, "units_defeated": 0, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 9, "base_healed": 8, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p2", "name": "R2-D2", "role": "Card", "card_type": "Unit", "set_code": "IC27_186", "img": "assets/ic27186_d1b61e23.webp", "back_img": "", "printed_cost": 1, "effective_cost": 1, "cost_note": "1c", "drawn": 0, "played": 1, "resourced": 0, "play_costs": [1], "res_spent": 1, "res_exact": true, "cost_known": true, "base_dmg": 1, "unit_dmg": 2, "removal_dmg": 0, "units_defeated": 1, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p2", "name": "Queen Amidala", "role": "Card", "card_type": "Unit", "set_code": "SEC_101", "img": "assets/sec101_828cbab6.webp", "back_img": "", "printed_cost": 5, "effective_cost": 5, "cost_note": "5c", "drawn": 0, "played": 1, "resourced": 0, "play_costs": [5], "res_spent": 5, "res_exact": true, "cost_known": true, "base_dmg": 5, "unit_dmg": 3, "removal_dmg": 0, "units_defeated": 1, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 4, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p2", "name": "Anakin Skywalker", "role": "Card", "card_type": "Unit", "set_code": "ASH_255", "img": "assets/ash255_c2b9a1bd.webp", "back_img": "", "printed_cost": 5, "effective_cost": 5, "cost_note": "5c", "drawn": 0, "played": 1, "resourced": 0, "play_costs": [5], "res_spent": 5, "res_exact": true, "cost_known": true, "base_dmg": 6, "unit_dmg": 6, "removal_dmg": 0, "units_defeated": 0, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p2", "name": "Hunter", "role": "Card", "card_type": "Unit", "set_code": "HMW_035", "img": "assets/hmw035_47b5b386.webp", "back_img": "", "printed_cost": 6, "effective_cost": 6, "cost_note": "6c", "drawn": 0, "played": 2, "resourced": 0, "play_costs": [6, 6], "res_spent": 12, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 9, "removal_dmg": 0, "units_defeated": 1, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 1, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p2", "name": "Cobb Vanth", "role": "Card", "card_type": "Unit", "set_code": "ASH_060", "img": "assets/ash060_87c611ef.webp", "back_img": "", "printed_cost": 4, "effective_cost": 4, "cost_note": "4c", "drawn": 0, "played": 1, "resourced": 0, "play_costs": [4], "res_spent": 4, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 0, "removal_dmg": 0, "units_defeated": 0, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p2", "name": "Han Solo", "role": "Card", "card_type": "Unit", "set_code": "LAW_037", "img": "assets/law037_28c16ae0.webp", "back_img": "", "printed_cost": 1, "effective_cost": 1, "cost_note": "1c", "drawn": 0, "played": 1, "resourced": 0, "play_costs": [1], "res_spent": 1, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 5, "removal_dmg": 0, "units_defeated": 1, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p2", "name": "Bo-Katan Kryze", "role": "Card", "card_type": "Unit", "set_code": "SEC_051", "img": "assets/sec051_5f3a6790.webp", "back_img": "", "printed_cost": 9, "effective_cost": 9, "cost_note": "9c", "drawn": 0, "played": 1, "resourced": 0, "play_costs": [9], "res_spent": 9, "res_exact": true, "cost_known": true, "base_dmg": 9, "unit_dmg": 0, "removal_dmg": 3, "units_defeated": 1, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 1, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 6, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": "9/9"}, {"side": "p2", "name": "Ant Droid", "role": "Card", "card_type": "Unit", "set_code": "ASH_116", "img": "assets/ash116_c99e39ad.webp", "back_img": "", "printed_cost": 1, "effective_cost": 1, "cost_note": "1c", "drawn": 0, "played": 2, "resourced": 0, "play_costs": [1, 1], "res_spent": 2, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 2, "removal_dmg": 0, "units_defeated": 0, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 2, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p2", "name": "Obi-Wan Kenobi", "role": "Card", "card_type": "Unit", "set_code": "LAW_036", "img": "assets/law036_a97ad3d8.webp", "back_img": "", "printed_cost": 7, "effective_cost": 7, "cost_note": "7c", "drawn": 0, "played": 0, "resourced": 0, "play_costs": [], "res_spent": 0, "res_exact": true, "cost_known": true, "base_dmg": 0, "unit_dmg": 0, "removal_dmg": 0, "units_defeated": 0, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 0, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}, {"side": "p2", "name": "Spy", "role": "Token", "card_type": "Token", "set_code": "SEC", "img": "assets/toksecspy_edfc36ab.webp", "back_img": "", "printed_cost": null, "effective_cost": null, "cost_note": "Token", "drawn": 0, "played": 1, "resourced": 0, "play_costs": [], "res_spent": null, "res_exact": false, "cost_known": false, "base_dmg": 4, "unit_dmg": 3, "removal_dmg": 0, "units_defeated": 2, "leaders_defeated": 0, "shields_broken": 0, "friendly_dmg_dealt": 0, "friendly_units_defeated": 0, "friendly_leaders_defeated": 0, "friendly_shields_broken": 0, "sentinel_absorbed": 0, "base_healed": 0, "unit_healed": 0, "upgrade_attacks": 0, "upgrade_attack_dmg": 0, "exp_given": 1, "weakness_given": 0, "advantage_given": 0, "shields_given": 0, "token_stats": 0, "action_drawn": 0, "opp_discards": [], "opp_discard_value": 0.0, "ramp_value": 0, "ramp_events": [], "tempo_displaced": 0, "rounds_survived": 0, "unit_instances": 0, "survived_end": 0, "surviving_stats": ""}], "has_rich_hooks": true, "weights": {"base_dmg": 1.0, "unit_dmg": 1.0, "unit_kill": 3.0, "leader_kill": 4.0, "shield_broken": 2.0, "sentinel_absorbed": 0.8, "base_healed": 1.5, "unit_healed": 0.5, "exp_weakness": 2.0, "advantage_given": 1.0, "shield_given": 3.0, "token_stats": 1.0, "action_draw": 1.0, "discard_base": 2.5, "discard_slope": 0.5, "ramp_per_round": 1.5, "ramp_early_base": 6.0, "ramp_early_decay": 0.5, "ramp_early_min": 1.0, "ramp_left_mult": 0.75, "ramp_left_cap": 5.0, "tempo_cost_mult": 0.5}};
+const W = MATCH.weights;
+
+let activeFilter = "all";
+let sortKey = "impact";
+let sortDir = -1;
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
+
+function sideLabel(side) {
+  return side === "p1" ? MATCH.p1_name : MATCH.p2_name;
+}
+
+function calcEntry(e) {
+  const rawUnitRem = (e.unit_dmg || 0) + (e.removal_dmg || 0);
+  const upgAtkDmg = (e.upgrade_attack_dmg || 0);
+  const unitRem = rawUnitRem + upgAtkDmg;
+  const kills = (e.units_defeated || 0) + (e.leaders_defeated || 0);
+
+  let discPts = 0;
+  if (e.opp_discards && e.opp_discards.length > 0) {
+    for (const h of e.opp_discards) {
+      discPts += Math.max(0, W.discard_base - W.discard_slope * h);
+    }
+  } else {
+    discPts = e.opp_discard_value || 0;
+  }
+
+  const posParts = [];
+  const negParts = [];
+  const addPos = (lbl, val) => { if (Math.abs(val) > 0.001) posParts.push(`${lbl} +${val.toFixed(1)}`); };
+  const addNeg = (lbl, val) => { if (Math.abs(val) > 0.001) negParts.push(`${lbl} -${val.toFixed(1)}`); };
+
+  const pBase = (e.base_dmg || 0) * W.base_dmg;
+  const pUnit = rawUnitRem * W.unit_dmg;
+  const pUpg = upgAtkDmg * W.unit_dmg;
+  const pKill = (e.units_defeated || 0) * W.unit_kill + (e.leaders_defeated || 0) * W.leader_kill;
+  const pShBrk = (e.shields_broken || 0) * W.shield_broken;
+  const pSent = (e.sentinel_absorbed || 0) * W.sentinel_absorbed;
+  const totalHealed = (e.base_healed || 0) + (e.unit_healed || 0);
+  const pHeal = (e.base_healed || 0) * W.base_healed + (e.unit_healed || 0) * (W.unit_healed ?? W.base_healed);
+  const pTokBuff = ((e.exp_given || 0) + (e.weakness_given || 0)) * W.exp_weakness;
+  const pShld = (e.shields_given || 0) * W.shield_given;
+  const pUnitTok = (e.token_stats || 0) * W.token_stats;
+  const pDraw = (e.action_drawn || 0) * W.action_draw;
+  const pRamp = (e.ramp_events && e.ramp_events.length)
+    ? e.ramp_events.reduce((acc, ev) => acc + Math.max(W.ramp_early_min ?? 1.0, (W.ramp_early_base ?? 6.0) - (W.ramp_early_decay ?? 0.5) * (ev.round || 1)) + Math.min(ev.rounds_left || 0, W.ramp_left_cap ?? 5) * (W.ramp_left_mult ?? 0.75), 0)
+    : (e.ramp_value || 0) * W.ramp_per_round;
+  const pTempo = (e.tempo_displaced || 0) * W.tempo_cost_mult;
+
+  addPos(`Base (${e.base_dmg})`, pBase);
+  addPos(`Unit/Rem (${rawUnitRem})`, pUnit);
+  if (upgAtkDmg) {
+    const upgLbl = e.upgrade_attacks ? `Upg Atk (${upgAtkDmg} · ${e.upgrade_attacks}x)` : `Upg Atk (${upgAtkDmg})`;
+    addPos(upgLbl, pUpg);
+  }
+  if (kills > 0) addPos(`Kills (${kills})`, pKill);
+  if (e.shields_broken) addPos(`Shld Brk (${e.shields_broken})`, pShBrk);
+  if (e.sentinel_absorbed) addPos(`Sentinel (${e.sentinel_absorbed})`, pSent);
+  if (e.base_healed) addPos(`Base Heal (${e.base_healed})`, e.base_healed * W.base_healed);
+  if (e.unit_healed) addPos(`Unit Heal (${e.unit_healed})`, e.unit_healed * (W.unit_healed ?? W.base_healed));
+  if (e.exp_given) addPos(`Exp (${e.exp_given})`, e.exp_given * W.exp_weakness);
+  if (e.weakness_given) addPos(`Weak (${e.weakness_given})`, e.weakness_given * W.exp_weakness);
+  if (e.shields_given) addPos(`Shield (${e.shields_given})`, pShld);
+  if (e.token_stats) addPos(`Tokens (${e.token_stats})`, pUnitTok);
+  if (e.action_drawn) addPos(`Draw (${e.action_drawn})`, pDraw);
+  if (discPts > 0) addPos(`Discard (${(e.opp_discards || []).length || 1})`, discPts);
+  if (pRamp) addPos(`Ramp`, pRamp);
+  if (e.tempo_displaced) addPos(`Tempo/Util`, pTempo);
+
+  const nDmg = (e.friendly_dmg_dealt || 0) * W.unit_dmg;
+  const nKill = (e.friendly_units_defeated || 0) * W.unit_kill + (e.friendly_leaders_defeated || 0) * W.leader_kill;
+  const nShld = (e.friendly_shields_broken || 0) * W.shield_broken;
+  if (e.friendly_dmg_dealt) addNeg(`Friendly Dmg (${e.friendly_dmg_dealt})`, nDmg);
+  if ((e.friendly_units_defeated || 0) + (e.friendly_leaders_defeated || 0) > 0) {
+    addNeg(`Friendly Kills (${(e.friendly_units_defeated || 0) + (e.friendly_leaders_defeated || 0)})`, nKill);
+  }
+  if (e.friendly_shields_broken) addNeg(`Friendly Shlds (${e.friendly_shields_broken})`, nShld);
+
+  const friendlyPen = nDmg + nKill + nShld;
+  const utilityPts = pShBrk + pSent + pTokBuff + pShld + pUnitTok + pDraw + discPts + pRamp + pTempo;
+  const impact = (pBase + pUnit + pUpg + pKill + pHeal + utilityPts) - friendlyPen;
+
+  let eff = null;
+  let effSort = -999;
+  const isActuallyFree = e.cost_known && e.res_spent === 0 && (e.res_exact || e.effective_cost === 0);
+  if (e.role === "Card" && e.played > 0 && e.cost_known) {
+    if (e.res_spent > 0) {
+      eff = impact / e.res_spent;
+      effSort = eff;
+    } else if (isActuallyFree) {
+      eff = impact > 0 ? Infinity : 0;
+      effSort = impact > 0 ? 1000 + impact : impact;
+    }
+  }
+  return {
+    ...e,
+    unit_rem_dmg: unitRem,
+    kills,
+    total_healed: totalHealed,
+    friendly_pen: friendlyPen,
+    utility_pts: utilityPts,
+    impact,
+    eff,
+    effSort,
+    isActuallyFree,
+    posParts,
+    negParts,
+  };
+}
+
+function ratingClass(impact, isMvp) {
+  if (isMvp && impact > 0) return "r-mvp";
+  if (impact < 0) return "r-neg";
+  if (impact === 0) return "r-zero";
+  if (impact >= 10) return "r-hi";
+  if (impact >= 4) return "r-mid";
+  return "r-low";
+}
+
+function ratingBadge(impact, isMvp) {
+  const cls = ratingClass(impact, isMvp);
+  const star = isMvp && impact > 0 ? "★ " : "";
+  return `<span class="rating-pill ${cls}">${star}${impact.toFixed(1)}</span>`;
+}
+
+function parseNumeric(val) {
+  if (typeof val === "number") return val;
+  if (typeof val === "string" && val.endsWith("%")) {
+    const n = parseFloat(val);
+    return isNaN(n) ? null : n;
+  }
+  return null;
+}
+
+function renderHeader() {
+  document.getElementById("navMeta").textContent = `${MATCH.series_label} · ${MATCH.played_at || MATCH.match_id}`;
+
+  const p1Deploy = MATCH.p1_leader.deploy_round ? `Deployed R${MATCH.p1_leader.deploy_round}` : "Not deployed";
+  const p2Deploy = MATCH.p2_leader.deploy_round ? `Deployed R${MATCH.p2_leader.deploy_round}` : "Not deployed";
+
+  document.getElementById("matchHeader").innerHTML = `
+    <div class="mh-meta">
+      <span>${esc(MATCH.series_label)}</span>
+      <span class="mh-dot">•</span>
+      <span>${esc(MATCH.played_at || MATCH.match_id)}</span>
+      ${MATCH.first_player ? `<span class="mh-dot">•</span><span>Initiative R1: ${esc(MATCH.first_player)}</span>` : ""}
+    </div>
+
+    <div class="mh-grid">
+      <div class="player-side left">
+        <div class="p-info">
+          <div class="p-name-row">
+            <span class="p-name">${esc(MATCH.p1_name)}</span>
+            <span class="p-color-dot" style="background:var(--p1);"></span>
+          </div>
+          <div class="p-deck">${esc(MATCH.p1_deck)}</div>
+          <div class="p-sub">${esc(MATCH.p1_leader.name)} · ${esc(MATCH.p1_base.name)}</div>
+        </div>
+        ${MATCH.p1_leader.img ? `<img class="leader-img zoomable" data-back="${esc(MATCH.p1_leader.back_img || '')}" src="${esc(MATCH.p1_leader.img)}" alt="${esc(MATCH.p1_leader.name)}">` : ""}
+      </div>
+
+      <div class="score-center">
+        <div class="score-nums">
+          <span>${MATCH.p1_base.remaining_hp}</span>
+          <span class="sep">-</span>
+          <span>${MATCH.p2_base.remaining_hp}</span>
+        </div>
+        <div class="score-sub">FT · ${MATCH.rounds} Rounds</div>
+        <div class="score-winner">${esc(MATCH.winner_name)} wins</div>
+      </div>
+
+      <div class="player-side right">
+        ${MATCH.p2_leader.img ? `<img class="leader-img zoomable" data-back="${esc(MATCH.p2_leader.back_img || '')}" src="${esc(MATCH.p2_leader.img)}" alt="${esc(MATCH.p2_leader.name)}">` : ""}
+        <div class="p-info">
+          <div class="p-name-row">
+            <span class="p-color-dot" style="background:var(--p2);"></span>
+            <span class="p-name">${esc(MATCH.p2_name)}</span>
+          </div>
+          <div class="p-deck">${esc(MATCH.p2_deck)}</div>
+          <div class="p-sub">${esc(MATCH.p2_base.name)}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mh-footer">
+      <span>${esc(MATCH.p1_name)} Leader: <b>${esc(p1Deploy)}</b></span>
+      <span>${esc(MATCH.p2_name)} Leader: <b>${esc(p2Deploy)}</b></span>
+      <span>Base Max HP: <b>${MATCH.p1_base.max_hp} / ${MATCH.p2_base.max_hp}</b></span>
+    </div>
+  `;
+
+  if (!MATCH.has_rich_hooks) {
+    document.getElementById("hookNotice").innerHTML =
+      `<div class="notice-bar">Archived match format: event wipes, Ground/Space split, exact resources spent, kills, shields broken, and utility tokens will populate automatically once <b>play_karabast.py</b> is updated.</div>`;
+  }
+}
+
+function renderTopStats() {
+  const ds = MATCH.top_stats.damage_share;
+  const rows = MATCH.top_stats.rows || [];
+
+  const rowsHtml = rows.map(r => {
+    const n1 = parseNumeric(r.p1);
+    const n2 = parseNumeric(r.p2);
+    const c1 = r.p1 === "—" ? "muted" : (n1 !== null && n2 !== null && n1 > n2 ? "lead-p1" : "");
+    const c2 = r.p2 === "—" ? "muted" : (n1 !== null && n2 !== null && n2 > n1 ? "lead-p2" : "");
+    return `
+      <div class="stat-row">
+        <div class="stat-cell left"><span class="stat-val ${c1}">${esc(r.p1)}</span></div>
+        <div class="stat-name">${esc(r.label)}</div>
+        <div class="stat-cell right"><span class="stat-val ${c2}">${esc(r.p2)}</span></div>
+      </div>`;
+  }).join("");
+
+  document.getElementById("topStatsBody").innerHTML = `
+    <div class="share-wrap">
+      <div class="share-lbl">Damage share</div>
+      <div class="share-bar">
+        <div class="share-seg p1" style="width:${ds.p1}%;">${ds.p1}%</div>
+        <div class="share-seg p2" style="width:${ds.p2}%;">${ds.p2}%</div>
+      </div>
+    </div>
+    ${rowsHtml}
+  `;
+}
+
+function renderAwards(rows, mvpRef) {
+  const bestOf = list => [...list].filter(r => r.impact > 0).sort((a, b) => b.impact - a.impact)[0];
+  const p1Mvp = bestOf(rows.filter(r => r.side === "p1"));
+  const p2Mvp = bestOf(rows.filter(r => r.side === "p2"));
+  const effStar = [...rows]
+    .filter(r => r.role === "Card" && r.played > 0 && r.cost_known && r.impact > 0 && r.eff !== null)
+    .sort((a, b) => b.effSort - a.effSort || b.impact - a.impact)[0];
+
+  const fmtBreak = it => it ? ([...it.posParts, ...it.negParts].slice(0, 3).join(" · ") || "—") : "No impact logged";
+
+  const makeRow = (label, item, badgeHtml, subTxt) => `
+    <div class="award-row">
+      <div class="award-left">
+        ${item && item.img ? `<img class="award-art zoomable" data-back="${esc(item.back_img || '')}" src="${esc(item.img)}" alt="">` : ""}
+        <div style="min-width:0;">
+          <div class="award-k">${esc(label)}</div>
+          <div class="award-name">${item ? esc(item.name) : "—"}</div>
+          <div class="award-sub">${item ? `<span class="s-dot ${item.side}"></span> ${esc(sideLabel(item.side))} · ` : ""}${esc(subTxt)}</div>
+        </div>
+      </div>
+      <div class="award-right">${badgeHtml}</div>
+    </div>
+  `;
+
+  const effBadge = !effStar ? `<span class="rating-pill r-zero">—</span>`
+    : `<span class="rating-pill r-hi">${effStar.eff === Infinity ? "FREE" : effStar.eff.toFixed(2) + "/r"}</span>`;
+  const effSub = effStar
+    ? `${effStar.impact.toFixed(1)} pts on ${effStar.res_exact ? "" : "~"}${effStar.res_spent}r`
+    : "No played cards with known cost";
+
+  document.getElementById("awards").innerHTML =
+    makeRow("Card of the match", mvpRef, mvpRef ? ratingBadge(mvpRef.impact, true) : `<span class="rating-pill r-zero">—</span>`, fmtBreak(mvpRef)) +
+    makeRow(`${MATCH.p1_name} top rated`, p1Mvp, p1Mvp ? ratingBadge(p1Mvp.impact, p1Mvp === mvpRef) : `<span class="rating-pill r-zero">—</span>`, fmtBreak(p1Mvp)) +
+    makeRow(`${MATCH.p2_name} top rated`, p2Mvp, p2Mvp ? ratingBadge(p2Mvp.impact, p2Mvp === mvpRef) : `<span class="rating-pill r-zero">—</span>`, fmtBreak(p2Mvp)) +
+    makeRow("Best efficiency", effStar, effBadge, effSub);
+}
+
+function renderFilterPills() {
+  const wrap = document.getElementById("filterPills");
+  wrap.innerHTML = `
+    <button class="pill-btn ${activeFilter === "all" ? "active" : ""}" data-filter="all">All</button>
+    <button class="pill-btn ${activeFilter === "p1" ? "active" : ""}" data-filter="p1">${esc(MATCH.p1_name)}</button>
+    <button class="pill-btn ${activeFilter === "p2" ? "active" : ""}" data-filter="p2">${esc(MATCH.p2_name)}</button>
+    <button class="pill-btn ${activeFilter === "events" ? "active" : ""}" data-filter="events">Events</button>
+    <label class="check-lbl"><input type="checkbox" id="showUnplayed" /> Unplayed</label>
+  `;
+  wrap.querySelectorAll(".pill-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeFilter = btn.dataset.filter;
+      wrap.querySelectorAll(".pill-btn").forEach(b => b.classList.toggle("active", b === btn));
+      recompute();
+    });
+  });
+  document.getElementById("showUnplayed").addEventListener("change", recompute);
+}
+
+function renderTable(rows, mvpRef) {
+  const chk = document.getElementById("showUnplayed");
+  const showAll = chk ? chk.checked : false;
+
+  let list = rows.filter(r => {
+    if (activeFilter === "p1" && r.side !== "p1") return false;
+    if (activeFilter === "p2" && r.side !== "p2") return false;
+    if (activeFilter === "events" && r.card_type !== "Event") return false;
+    if (!showAll && !(r.played > 0 || Math.abs(r.impact) > 0 || r.role === "Leader")) return false;
+    return true;
+  });
+
+  list.sort((a, b) => {
+    const av = sortKey === "eff" ? a.effSort : (a[sortKey] ?? -999);
+    const bv = sortKey === "eff" ? b.effSort : (b[sortKey] ?? -999);
+    if (typeof av === "string") return av.localeCompare(bv) * sortDir;
+    return ((av || 0) - (bv || 0)) * sortDir;
+  });
+
+  const tbody = document.getElementById("cardTableBody");
+  tbody.innerHTML = "";
+  list.forEach(r => {
+    const tr = document.createElement("tr");
+    tr.className = "data-row";
+
+    const typeTag = r.card_type && r.card_type !== "Card" ? `<span class="micro-tag">${esc(r.card_type)}</span>` : "";
+    const survTag = r.surviving_stats ? `<span class="micro-tag">End ${esc(r.surviving_stats)}</span>` : "";
+    const playCostsTag = (r.play_costs && r.play_costs.length > 1)
+      ? `<span class="micro-tag">${r.play_costs.map(c => c + "r").join("+")}</span>` : "";
+
+    let resTxt = "—";
+    if (r.role === "Leader") {
+      resTxt = esc(r.cost_note);
+    } else if (r.played > 0 && r.cost_known) {
+      resTxt = r.isActuallyFree
+        ? `<span class="micro-tag micro-free">0r FREE</span>`
+        : `${r.res_exact ? "" : "~"}${r.res_spent}r`;
+    }
+
+    const effTxt = r.eff === null ? "—"
+      : (r.eff === Infinity ? `<span class="micro-tag micro-free">FREE</span>` : r.eff.toFixed(2));
+
+    const ffTxt = r.friendly_pen > 0 ? `-${r.friendly_pen.toFixed(1)}` : "0";
+
+    tr.innerHTML = `
+      <td>
+        <div class="card-cell">
+          ${r.img ? `<img class="mini-art zoomable" data-back="${esc(r.back_img || '')}" src="${esc(r.img)}" alt="">` : ""}
+          <div>
+            <div class="c-name">${esc(r.name)}</div>
+            <div class="c-meta">
+              <span class="side-tag"><span class="s-dot ${r.side}"></span>${esc(sideLabel(r.side))}</span>
+              <span>${esc(r.cost_note)}</span>
+              ${typeTag}${playCostsTag}${survTag}
+            </div>
+          </div>
+        </div>
+      </td>
+      <td class="${resTxt === "—" ? "num-dim" : ""}">${resTxt}</td>
+      <td>${r.played} / ${r.resourced}</td>
+      <td class="${r.base_dmg ? "" : "num-dim"}">${r.base_dmg}</td>
+      <td class="${r.unit_rem_dmg ? "" : "num-dim"}">${r.unit_rem_dmg}</td>
+      <td class="${r.kills ? "" : "num-dim"}">${r.kills}</td>
+      <td class="${r.total_healed ? "" : "num-dim"}">${r.total_healed}</td>
+      <td class="${r.friendly_pen ? "num-neg" : "num-dim"}">${ffTxt}</td>
+      <td class="${r.utility_pts ? "" : "num-dim"}">${r.utility_pts.toFixed(1)}</td>
+      <td>${ratingBadge(r.impact, r === mvpRef)}</td>
+      <td class="${r.eff !== null && r.eff !== 0 ? "num-eff" : "num-dim"}">${effTxt}</td>
+    `;
+
+    const det = document.createElement("tr");
+    det.className = "detail-row";
+    const posStr = r.posParts.length ? r.posParts.join(" · ") : "0.0";
+    const negStr = r.negParts.length ? ` · <span style="color:var(--fm-red);">${esc(r.negParts.join(" · "))}</span>` : "";
+    const survInfo = r.unit_instances > 0 ? ` · Survival: ${r.rounds_survived} rds (${r.survived_end}/${r.unit_instances} end)` : "";
+    det.innerHTML = `<td colspan="11" style="text-align:left;padding:10px 20px;font-size:12px;color:var(--text-2);">
+      <b style="color:var(--text);">Breakdown:</b> ${esc(posStr)}${negStr}${esc(survInfo)}
+    </td>`;
+
+    tr.addEventListener("click", () => det.classList.toggle("open"));
+    tbody.appendChild(tr);
+    tbody.appendChild(det);
+  });
+}
+
+function renderTempoAndTimeline() {
+  const tc = MATCH.tempo_curve || [];
+  const box = document.getElementById("tempoChart");
+  if (!tc.length) {
+    box.innerHTML = `<div style="color:var(--text-3);font-size:13px;">No round-by-round HP data recorded.</div>`;
+  } else {
+    const W = 560, H = 205, padL = 34, padR = 16, padT = 14, padB = 28;
+    const maxHp = Math.max(MATCH.p1_base.max_hp || 30, MATCH.p2_base.max_hp || 30, ...tc.map(d => Math.max(d.my_hp || 0, d.opp_hp || 0)));
+    const xAt = i => tc.length === 1 ? (padL + W - padR) / 2 : padL + (i / (tc.length - 1)) * (W - padL - padR);
+    const yHp = v => padT + (1 - v / maxHp) * (H - padT - padB);
+
+    const p1Pts = tc.map((d, i) => `${xAt(i)},${yHp(d.my_hp || 0)}`).join(" ");
+    const p2Pts = tc.map((d, i) => `${xAt(i)},${yHp(d.opp_hp || 0)}`).join(" ");
+
+    let grid = "", labels = "", dots = "";
+    [0, Math.round(maxHp / 2), maxHp].forEach(val => {
+      const y = yHp(val);
+      grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#272727" stroke-dasharray="3,3"/>`;
+      grid += `<text x="6" y="${y + 4}" fill="#737373" font-size="10">${val}</text>`;
+    });
+
+    tc.forEach((d, i) => {
+      const x = xAt(i);
+      labels += `<text x="${x}" y="${H - 8}" fill="#737373" font-size="11" text-anchor="middle">R${d.round}</text>`;
+      dots += `<circle cx="${x}" cy="${yHp(d.my_hp || 0)}" r="3.5" fill="#1ea850" />`;
+      dots += `<circle cx="${x}" cy="${yHp(d.opp_hp || 0)}" r="3.5" fill="#2589f5" />`;
+    });
+
+    box.innerHTML = `
+      <svg class="svg-box" viewBox="0 0 ${W} ${H}">
+        ${grid}
+        <polyline fill="none" stroke="#1ea850" stroke-width="2.4" points="${p1Pts}"/>
+        <polyline fill="none" stroke="#2589f5" stroke-width="2.4" points="${p2Pts}"/>
+        ${dots}
+        ${labels}
+      </svg>
+      <div class="chart-key">
+        <span><i class="s-dot p1"></i>${esc(MATCH.p1_name)} Base HP</span>
+        <span><i class="s-dot p2"></i>${esc(MATCH.p2_name)} Base HP</span>
+      </div>`;
+  }
+
+  renderResourcesChart();
+
+  document.getElementById("tlPlayers").textContent = `${MATCH.p1_name}  |  ${MATCH.p2_name}`;
+  const tl = MATCH.round_timeline || [];
+  document.getElementById("timeline").innerHTML = tl.length
+    ? tl.map(r => {
+        const renderTlCard = (c) => {
+          if (!c || typeof c === "string") return `<span class="tl-chip">${esc(c)}</span>`;
+          if (!c.img) return `<span class="tl-chip">${esc(c.name)}</span>`;
+          const ldrCls = c.is_leader ? " tl-leader" : "";
+          const tip = c.deployed ? `${c.name} (Deployed)` : c.name;
+          return `<img class="tl-card zoomable${ldrCls}" src="${esc(c.img)}" data-back="${esc(c.back_img || '')}" alt="${esc(c.name)}" title="${esc(tip)}">`;
+        };
+        const lCards = (r.my_played || []).map(renderTlCard).join("") || `<span class="tl-empty">—</span>`;
+        const rCards = (r.opp_played || []).map(renderTlCard).join("") || `<span class="tl-empty">—</span>`;
+        return `
+          <div class="tl-row">
+            <div class="tl-col left">${lCards}</div>
+            <div class="tl-mid"><span class="tl-rd">R${r.round}</span></div>
+            <div class="tl-col right">${rCards}</div>
+          </div>`;
+      }).join("")
+    : `<div style="color:var(--text-3);font-size:13px;">No round events recorded.</div>`;
+}
+
+
+let curResMode = "total";
+function renderResourcesChart() {
+  const tc = MATCH.tempo_curve || [];
+  const box = document.getElementById("resChart");
+  if (!box) return;
+  if (!tc.length) {
+    box.innerHTML = `<div style="color:var(--text-3);font-size:13px;">No round-by-round resource data recorded.</div>`;
+    return;
+  }
+
+  const getP1 = (d) => {
+    if (curResMode === "spent") {
+      if (d.my_spent_resources != null) return Number(d.my_spent_resources);
+      if (d.my_total_resources != null && d.my_unspent_resources != null) {
+        return Math.max(0, Number(d.my_total_resources) - Number(d.my_unspent_resources));
+      }
+      return null;
+    }
+    return d.my_total_resources != null ? Number(d.my_total_resources) : null;
+  };
+
+  const hasOppPerRound = tc.some(d =>
+    curResMode === "spent"
+      ? (d.opp_spent_resources != null || (d.opp_total_resources != null && d.opp_unspent_resources != null))
+      : d.opp_total_resources != null
+  );
+
+  const getP2 = (d, i) => {
+    if (curResMode === "spent") {
+      if (d.opp_spent_resources != null) return Number(d.opp_spent_resources);
+      if (d.opp_total_resources != null && d.opp_unspent_resources != null) {
+        return Math.max(0, Number(d.opp_total_resources) - Number(d.opp_unspent_resources));
+      }
+      return null;
+    }
+    if (d.opp_total_resources != null) return Number(d.opp_total_resources);
+    if (!hasOppPerRound && i === tc.length - 1 && MATCH.p2_resources_end != null) {
+      return Number(MATCH.p2_resources_end);
+    }
+    return null;
+  };
+
+  const getC1 = (d) => Number(curResMode === "spent" ? (d.my_credits_spent || 0) : (d.my_credits || 0));
+  const getC2 = (d) => Number(curResMode === "spent" ? (d.opp_credits_spent || 0) : (d.opp_credits || 0));
+
+  const p1Vals = tc.map((d, i) => getP1(d, i));
+  const p2Vals = tc.map((d, i) => getP2(d, i));
+  const c1Vals = tc.map(d => getC1(d));
+  const c2Vals = tc.map(d => getC2(d));
+  const hasCredits = [...c1Vals, ...c2Vals].some(v => v > 0);
+  const allNums = [...p1Vals, ...p2Vals, ...c1Vals, ...c2Vals].filter(v => v !== null && !Number.isNaN(v));
+  if (!allNums.length) {
+    box.innerHTML = `<div style="color:var(--text-3);font-size:13px;">No resource data available for this view.</div>`;
+    return;
+  }
+
+  const W = 560, H = 205, padL = 34, padR = 16, padT = 16, padB = 28;
+  const rawMax = Math.max(4, ...allNums);
+  const step = rawMax <= 8 ? 2 : (rawMax <= 14 ? 2 : 4);
+  const maxVal = Math.ceil(rawMax / step) * step;
+  const xAt = i => tc.length === 1 ? (padL + W - padR) / 2 : padL + (i / (tc.length - 1)) * (W - padL - padR);
+  const yAt = v => padT + (1 - v / maxVal) * (H - padT - padB);
+  const baseY = yAt(0);
+
+  let grid = "";
+  for (let val = 0; val <= maxVal; val += step) {
+    const y = yAt(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#272727" stroke-dasharray="3,3"/>`;
+    grid += `<text x="6" y="${y + 4}" fill="#737373" font-size="10">${val}</text>`;
+  }
+
+  let creditBars = "";
+  const barW = tc.length > 10 ? 7 : 10;
+  tc.forEach((d, i) => {
+    const x = xAt(i);
+    const c1 = c1Vals[i];
+    const c2 = c2Vals[i];
+    if (c1 > 0) {
+      const y = yAt(c1);
+      const h = Math.max(2, baseY - y);
+      const tip = `R${d.round} · ${MATCH.p1_name}: ${c1} Credit${c1 === 1 ? "" : "s"} (${curResMode === "total" ? "available" : "spent"})`;
+      creditBars += `<rect x="${(x - barW - 1).toFixed(1)}" y="${y.toFixed(1)}" width="${barW}" height="${h.toFixed(1)}" rx="2" fill="#eab308" fill-opacity="0.78" stroke="#facc15" stroke-width="0.8"><title>${esc(tip)}</title></rect>`;
+      creditBars += `<text x="${(x - barW / 2 - 1).toFixed(1)}" y="${Math.max(10, y - 3).toFixed(1)}" fill="#facc15" font-size="9" font-weight="700" text-anchor="middle">${c1}</text>`;
+    }
+    if (c2 > 0) {
+      const y = yAt(c2);
+      const h = Math.max(2, baseY - y);
+      const tip = `R${d.round} · ${MATCH.p2_name}: ${c2} Credit${c2 === 1 ? "" : "s"} (${curResMode === "total" ? "available" : "spent"})`;
+      creditBars += `<rect x="${(x + 1).toFixed(1)}" y="${y.toFixed(1)}" width="${barW}" height="${h.toFixed(1)}" rx="2" fill="#fde047" fill-opacity="0.42" stroke="#eab308" stroke-width="1" stroke-dasharray="2,1"><title>${esc(tip)}</title></rect>`;
+      creditBars += `<text x="${(x + barW / 2 + 1).toFixed(1)}" y="${Math.max(10, y - 3).toFixed(1)}" fill="#fde047" font-size="9" font-weight="700" text-anchor="middle">${c2}</text>`;
+    }
+  });
+
+  const p1Pts = tc.map((d, i) => p1Vals[i] !== null ? `${xAt(i)},${yAt(p1Vals[i])}` : null).filter(Boolean).join(" ");
+  const p2Pts = hasOppPerRound
+    ? tc.map((d, i) => p2Vals[i] !== null ? `${xAt(i)},${yAt(p2Vals[i])}` : null).filter(Boolean).join(" ")
+    : "";
+
+  let labels = "", dots = "";
+  tc.forEach((d, i) => {
+    const x = xAt(i);
+    labels += `<text x="${x}" y="${H - 8}" fill="#737373" font-size="11" text-anchor="middle">R${d.round}</text>`;
+    const v1 = p1Vals[i];
+    const v2 = p2Vals[i];
+    const c1 = c1Vals[i];
+    const c2 = c2Vals[i];
+    const tied = (v1 !== null && v2 !== null && v1 === v2);
+
+    if (v1 !== null) {
+      const y1 = yAt(v1);
+      const unsp = d.my_unspent_resources != null ? ` (${d.my_unspent_resources} unspent)` : "";
+      const cNote = c1 > 0 ? ` + ${c1} Credits` : "";
+      const tip1 = `R${d.round} · ${MATCH.p1_name}: ${v1}r ${curResMode}${curResMode === "total" ? unsp : ""}${cNote}`;
+      dots += `<circle cx="${x}" cy="${y1}" r="${tied ? 5 : 3.5}" fill="#1ea850"><title>${esc(tip1)}</title></circle>`;
+    }
+    if (v2 !== null) {
+      const y2 = yAt(v2);
+      const unsp = d.opp_unspent_resources != null ? ` (${d.opp_unspent_resources} unspent)` : "";
+      const cNote = c2 > 0 ? ` + ${c2} Credits` : "";
+      const tip2 = `R${d.round} · ${MATCH.p2_name}: ${v2}r ${curResMode}${curResMode === "total" ? unsp : ""}${cNote}`;
+      dots += `<circle cx="${x}" cy="${y2}" r="${tied ? 2.6 : 3.5}" fill="#2589f5"><title>${esc(tip2)}</title></circle>`;
+    }
+  });
+
+  const modeLabel = curResMode === "total" ? "Total Resources" : "Resources Spent";
+  const p2Note = hasOppPerRound
+    ? `${esc(MATCH.p2_name)} ${modeLabel}`
+    : (curResMode === "total" && MATCH.p2_resources_end != null
+        ? `${esc(MATCH.p2_name)} End: ${MATCH.p2_resources_end}r (full curve in new games)`
+        : `${esc(MATCH.p2_name)} (tracked in new games)`);
+  const credLegend = hasCredits
+    ? `<span><i class="s-dot" style="background:#eab308;"></i>Credits (${esc(MATCH.p1_name)} solid / ${esc(MATCH.p2_name)} dashed)</span>`
+    : `<span><i class="s-dot" style="background:#eab308;opacity:0.65;"></i>Credits (yellow bars when used)</span>`;
+
+  box.innerHTML = `
+    <svg class="svg-box" viewBox="0 0 ${W} ${H}">
+      ${grid}
+      ${creditBars}
+      ${p1Pts ? `<polyline fill="none" stroke="#1ea850" stroke-width="2.6" points="${p1Pts}"/>` : ""}
+      ${p2Pts ? `<polyline fill="none" stroke="#2589f5" stroke-width="2.0" points="${p2Pts}"/>` : ""}
+      ${dots}
+      ${labels}
+    </svg>
+    <div class="chart-key" style="flex-wrap:wrap;gap:10px;">
+      <span><i class="s-dot p1"></i>${esc(MATCH.p1_name)} ${modeLabel}</span>
+      <span><i class="s-dot p2"></i>${p2Note}</span>
+      ${credLegend}
+    </div>`;
+}
+
+function renderLegend() {
+  const items = [
+    ["Base damage", `+${W.base_dmg} / dmg`, ""],
+    ["Unit / removal", `+${W.unit_dmg} / dmg`, ""],
+    ["Unit defeated", `+${W.unit_kill} / kill`, ""],
+    ["Leader defeated", `+${W.leader_kill} / kill`, ""],
+    ["Shield broken", `+${W.shield_broken} / shld`, ""],
+    ["Sentinel soaked", `+${W.sentinel_absorbed} / dmg`, ""],
+    ["Base / Unit healed", (W.unit_healed !== undefined && W.unit_healed !== W.base_healed) ? `+${W.base_healed}B / +${W.unit_healed}U` : `+${W.base_healed} / HP`, ""],
+    ["Exp / weakness", `+${W.exp_weakness} / tok`, ""],
+    ["Shield given", `+${W.shield_given} / shld`, ""],
+    ["Unit token", `+${W.token_stats} × P+HP`, ""],
+    ["Action draw", `+${W.action_draw} / card`, ""],
+    ["Opp discard", `${W.discard_base} − ${W.discard_slope}×Hand`, ""],
+    ["Resource ramp", `max(${W.ramp_early_min ?? 1}, ${W.ramp_early_base ?? 6}-${W.ramp_early_decay ?? 0.5}×rd) + min(left,${W.ramp_left_cap ?? 5})×${W.ramp_left_mult ?? 0.75}`, ""],
+    ["Bounce / capture", `+${W.tempo_cost_mult} × cost`, ""],
+    ["Friendly fire", `−dmg / −kills`, "neg"],
+    ["Efficiency", `Impact ÷ Res`, "blue"],
+  ];
+  document.getElementById("legendGrid").innerHTML = items.map(([k, v, cls]) => `
+    <div class="legend-item">
+      <span class="legend-k">${esc(k)}</span>
+      <span class="legend-v ${cls}">${esc(v)}</span>
+    </div>`).join("");
+}
+
+function recompute() {
+  const computed = MATCH.entries.map(calcEntry);
+  const mvpRef = [...computed].filter(r => r.impact > 0).sort((a, b) => b.impact - a.impact)[0] || null;
+  renderAwards(computed, mvpRef);
+  renderTable(computed, mvpRef);
+}
+
+document.querySelectorAll("table.box th[data-sort]").forEach(th => {
+  th.addEventListener("click", () => {
+    const k = th.dataset.sort;
+    if (sortKey === k) sortDir *= -1;
+    else { sortKey = k; sortDir = k === "name" ? 1 : -1; }
+    recompute();
+  });
+});
+
+let curBoardIdx = 0;
+let boardPlayTimer = null;
+
+function renderBoardReplay() {
+  const snaps = MATCH.board_snapshots || [];
+  const ctrlBar = document.getElementById("boardCtrlBar");
+  const body = document.getElementById("boardReplayBody");
+  if (!ctrlBar || !body) return;
+
+  if (!snaps.length) {
+    ctrlBar.innerHTML = "";
+    body.innerHTML = `<div style="padding:14px 16px;color:var(--text-3);font-size:12.5px;">Board snapshots with unit damage, attack arrows, leader abilities, and credits are recorded automatically for all new matches played after this update.</div>`;
+    return;
+  }
+
+  if (curBoardIdx >= snaps.length) curBoardIdx = snaps.length - 1;
+  if (curBoardIdx < 0) curBoardIdx = 0;
+  const s = snaps[curBoardIdx];
+
+  ctrlBar.innerHTML = `
+    <button type="button" class="board-btn" id="bPrevBtn" ${curBoardIdx === 0 ? "disabled" : ""}>&larr; Prev</button>
+    <input type="range" class="board-slider" id="bSlider" min="0" max="${Math.max(0, snaps.length - 1)}" value="${curBoardIdx}" />
+    <button type="button" class="board-btn" id="bNextBtn" ${curBoardIdx >= snaps.length - 1 ? "disabled" : ""}>Next &rarr;</button>
+    <button type="button" class="board-btn ${boardPlayTimer ? "active" : ""}" id="bPlayBtn">${boardPlayTimer ? "Pause" : "Play"}</button>
+    <span class="b-pill">Round ${s.round} / ${snaps[snaps.length - 1].round}</span>
+  `;
+
+  const p1Abils = (s.leader_abilities || []).filter(a => a.side === "p1");
+  const p2Abils = (s.leader_abilities || []).filter(a => a.side === "p2");
+  const credIcon = MATCH.credit_img ? `<img src="${esc(MATCH.credit_img)}" class="zoomable" style="width:14px;height:19px;border-radius:2px;object-fit:cover;">` : "&#9733;";
+
+  const renderPlayerBar = (side) => {
+    const isP1 = side === "p1";
+    const name = isP1 ? MATCH.p1_name : MATCH.p2_name;
+    const ldr = isP1 ? (s.my_leader || {}) : (s.opp_leader || {});
+    const hp = isP1 ? s.my_hp : s.opp_hp;
+    const maxHp = isP1 ? (s.my_max_hp || MATCH.p1_base.max_hp || 30) : (s.opp_max_hp || MATCH.p2_base.max_hp || 30);
+    const resTot = isP1 ? (s.my_resources || 0) : (s.opp_resources || 0);
+    const resSp = isP1 ? (s.my_spent_resources || 0) : (s.opp_spent_resources || 0);
+    const resUn = isP1 ? (s.my_unspent_resources || 0) : (s.opp_unspent_resources || 0);
+    const creds = isP1 ? (s.my_credits || 0) : (s.opp_credits || 0);
+    const credSp = isP1 ? (s.my_credits_spent || 0) : (s.opp_credits_spent || 0);
+    const hasInit = isP1 ? !!s.my_initiative : !s.my_initiative;
+    const abils = isP1 ? p1Abils : p2Abils;
+
+    const ldrImg = ldr.img
+      ? `<img class="board-ldr-img zoomable${ldr.exhausted ? " exhausted" : ""}" src="${esc(ldr.img)}" data-back="${esc(ldr.back_img || '')}" alt="${esc(ldr.name || '')}">`
+      : "";
+
+    return `
+      <div class="board-pbar ${side}" data-base-box="${side}">
+        <div class="board-pleft">
+          ${ldrImg}
+          <div>
+            <div style="font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span>${esc(name)}</span>
+              <span style="color:var(--text-3);font-weight:500;font-size:12px;">${esc(ldr.name || "")}</span>
+              ${hasInit ? `<span class="b-pill b-pill-init">Initiative</span>` : ""}
+              ${ldr.deployed_this_round ? `<span class="b-pill b-pill-dep">Leader Deployed</span>` : ""}
+              ${abils.length ? `<span class="b-pill b-pill-abil">Leader Ability &times;${abils.length}</span>` : ""}
+            </div>
+          </div>
+        </div>
+        <div class="board-pstats">
+          <span class="b-pill ${isP1 ? "b-pill-hp1" : "b-pill-hp2"}">Base ${hp} / ${maxHp}</span>
+          <span class="b-pill" title="Spent: ${resSp} · Unspent: ${resUn}">Resources: ${resTot}R <span style="color:var(--text-3);font-weight:500;">(${resSp} spent)</span></span>
+          <span class="b-pill b-pill-cred" title="Credits available: ${creds} · Spent: ${credSp}">${credIcon} ${creds} Credit${creds === 1 ? "" : "s"}${credSp ? ` (${credSp} used)` : ""}</span>
+        </div>
+      </div>`;
+  };
+
+  const renderUnit = (u, side) => {
+    const isDef = !!u.defeated;
+    const remHp = isDef ? 0 : Math.max(0, (u.hp || 0) - (u.damage || 0));
+    const koHtml = isDef ? `<span class="b-ko-badge" title="Defeated this round">KO</span>` : "";
+    const dmgHtml = (!isDef && u.damage > 0) ? `<span class="b-dmg-badge" title="${u.damage} damage on unit">-${u.damage}</span>` : "";
+    const toks = [];
+    if (u.shields > 0) toks.push(`<span class="b-tok sh" title="Shield token">&#128737;${u.shields > 1 ? " &times;" + u.shields : ""}</span>`);
+    if (u.exp > 0) toks.push(`<span class="b-tok exp" title="Experience token">+${u.exp}/+${u.exp}</span>`);
+    if (u.weakness > 0) toks.push(`<span class="b-tok wk" title="Weakness token">-${u.weakness}/-${u.weakness}</span>`);
+    if ((u.advantage || 0) > 0) toks.push(`<span class="b-tok adv" title="Advantage token">+${u.advantage * 2}/+0 ADV</span>`);
+    if (u.is_sentinel) toks.push(`<span class="b-tok sent">SENT</span>`);
+    for (const up of (u.upgrades || [])) {
+      const upLow = (up.name || "").toLowerCase();
+      if (upLow.includes("shield") || upLow.includes("experience") || upLow.includes("weakness") || upLow.includes("advantage")) continue;
+      const bonus = up.power_bonus > 0 ? `+${up.power_bonus} ` : "";
+      toks.push(`<span class="b-tok upg" title="${esc(up.name)}">${esc(bonus + up.name)}</span>`);
+    }
+    const imgHtml = u.img
+      ? `<img class="b-unit-img zoomable" src="${esc(u.img)}" data-back="${esc(u.back_img || '')}" alt="${esc(u.name)}" title="${esc(u.name)} (${u.power}/${remHp})${isDef ? " — Defeated" : ""}">`
+      : `<div class="b-unit-fallback">${esc(u.name)}</div>`;
+
+    return `
+      <div class="b-unit ${side}${u.exhausted ? " exhausted" : ""}${isDef ? " defeated" : ""}" data-unit-uuid="${esc(u.uuid)}">
+        ${imgHtml}
+        ${koHtml}
+        ${dmgHtml}
+        <span class="b-stat-badge">${u.power}/${remHp}</span>
+        ${toks.length ? `<div class="b-tok-row">${toks.join("")}</div>` : ""}
+      </div>`;
+  };
+
+  const renderLane = (units, side, arena) => {
+    const inner = (units || []).length
+      ? units.map(u => renderUnit(u, side)).join("")
+      : `<span style="color:var(--text-3);font-size:11.5px;align-self:center;margin:auto;">Empty</span>`;
+    return `<div class="arena-lane" data-lane="${side}-${arena}">${inner}</div>`;
+  };
+
+  const attacks = s.attacks || [];
+  const logChips = [];
+  for (const a of (s.leader_abilities || [])) {
+    const who = a.side === "p1" ? MATCH.p1_name : MATCH.p2_name;
+    logChips.push(`<span class="b-act-chip ${a.side}">&#9889; <b>${esc(who)}</b> used ${esc(a.name)}</span>`);
+  }
+  for (const atk of attacks) {
+    const who = atk.attacker_side === "p1" ? MATCH.p1_name : MATCH.p2_name;
+    const tgt = atk.target_is_base ? `${atk.target_side === "p1" ? MATCH.p1_name : MATCH.p2_name}'s Base` : atk.target_name;
+    logChips.push(`<span class="b-act-chip ${atk.attacker_side}">&#9876; <b>${esc(atk.attacker_name)}</b> (${atk.attacker_power}) &rarr; ${esc(tgt)}</span>`);
+  }
+
+  body.innerHTML = `
+    <div class="board-stage" id="boardStage">
+      <svg class="board-svg-overlay" id="boardArrowSvg"></svg>
+      ${renderPlayerBar("p2")}
+      <div class="board-arenas">
+        <div class="arena-box">
+          <div class="arena-hdr"><span>Space Arena</span><span>${(s.opp_space || []).length} vs ${(s.my_space || []).length}</span></div>
+          ${renderLane(s.opp_space, "p2", "space")}
+          <div class="arena-sep"></div>
+          ${renderLane(s.my_space, "p1", "space")}
+        </div>
+        <div class="arena-box">
+          <div class="arena-hdr"><span>Ground Arena</span><span>${(s.opp_ground || []).length} vs ${(s.my_ground || []).length}</span></div>
+          ${renderLane(s.opp_ground, "p2", "ground")}
+          <div class="arena-sep"></div>
+          ${renderLane(s.my_ground, "p1", "ground")}
+        </div>
+      </div>
+      ${renderPlayerBar("p1")}
+    </div>
+    <div class="board-log-strip">
+      <span style="font-weight:700;color:var(--text-3);text-transform:uppercase;font-size:10.5px;letter-spacing:0.05em;">Round ${s.round} Actions:</span>
+      ${logChips.length ? logChips.join("") : `<span style="color:var(--text-3);">No attacks or leader abilities logged this round.</span>`}
+    </div>`;
+
+  document.getElementById("bPrevBtn").onclick = () => { stopBoardPlay(); curBoardIdx = Math.max(0, curBoardIdx - 1); renderBoardReplay(); };
+  document.getElementById("bNextBtn").onclick = () => { stopBoardPlay(); curBoardIdx = Math.min(snaps.length - 1, curBoardIdx + 1); renderBoardReplay(); };
+  document.getElementById("bSlider").oninput = (ev) => { stopBoardPlay(); curBoardIdx = parseInt(ev.target.value, 10) || 0; renderBoardReplay(); };
+  document.getElementById("bPlayBtn").onclick = () => {
+    if (boardPlayTimer) {
+      stopBoardPlay();
+      renderBoardReplay();
+    } else {
+      if (curBoardIdx >= snaps.length - 1) curBoardIdx = 0;
+      boardPlayTimer = setInterval(() => {
+        if (curBoardIdx >= snaps.length - 1) {
+          stopBoardPlay();
+          renderBoardReplay();
+          return;
+        }
+        curBoardIdx += 1;
+        renderBoardReplay();
+      }, 1500);
+      renderBoardReplay();
+    }
+  };
+
+  requestAnimationFrame(() => drawBoardArrows(s));
+  setTimeout(() => drawBoardArrows(s), 150);
+  body.querySelectorAll("img").forEach(im => {
+    if (!im.complete) im.addEventListener("load", () => drawBoardArrows(s), { once: true });
+  });
+}
+
+function stopBoardPlay() {
+  if (boardPlayTimer) {
+    clearInterval(boardPlayTimer);
+    boardPlayTimer = null;
+  }
+}
+
+function drawBoardArrows(snap) {
+  const stage = document.getElementById("boardStage");
+  const svg = document.getElementById("boardArrowSvg");
+  if (!stage || !svg) return;
+  const attacks = snap.attacks || [];
+  if (!attacks.length) {
+    svg.innerHTML = "";
+    return;
+  }
+  const stRect = stage.getBoundingClientRect();
+  if (!stRect.width || !stRect.height) return;
+
+  const centerOf = (el) => {
+    const r = el.getBoundingClientRect();
+    return { x: r.left - stRect.left + r.width / 2, y: r.top - stRect.top + r.height / 2 };
+  };
+
+  let paths = `
+    <defs>
+      <marker id="arrP1" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto">
+        <polygon points="0 0, 7 3.5, 0 7" fill="#22c55e" />
+      </marker>
+      <marker id="arrP2" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto">
+        <polygon points="0 0, 7 3.5, 0 7" fill="#3b82f6" />
+      </marker>
+    </defs>`;
+
+  attacks.forEach((atk, idx) => {
+    const srcEl =
+      stage.querySelector(`[data-unit-uuid="${CSS.escape(atk.attacker_uuid || "")}"]`)
+      || stage.querySelector(`[data-lane="${atk.attacker_side}-${atk.attacker_arena || "ground"}"]`);
+    const dstEl = atk.target_is_base
+      ? stage.querySelector(`[data-base-box="${atk.target_side}"]`)
+      : (stage.querySelector(`[data-unit-uuid="${CSS.escape(atk.target_uuid || "")}"]`)
+         || stage.querySelector(`[data-lane="${atk.target_side}-${atk.target_arena || atk.attacker_arena || "ground"}"]`));
+
+    if (!srcEl || !dstEl) return;
+    const pA = centerOf(srcEl);
+    const pB = centerOf(dstEl);
+    const spread = ((idx % 5) - 2) * 14;
+    const mx = (pA.x + pB.x) / 2 + spread;
+    const my = (pA.y + pB.y) / 2 - 14 + (idx % 2 === 0 ? -8 : 8);
+    const col = atk.attacker_side === "p1" ? "#22c55e" : "#3b82f6";
+    const mk = atk.attacker_side === "p1" ? "url(#arrP1)" : "url(#arrP2)";
+    const tip = `${atk.attacker_name} (${atk.attacker_power}) -> ${atk.target_is_base ? "Base" : atk.target_name}`;
+
+    paths += `
+      <g opacity="0.86">
+        <path d="M ${pA.x.toFixed(1)} ${pA.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${pB.x.toFixed(1)} ${pB.y.toFixed(1)}"
+              fill="none" stroke="${col}" stroke-width="2.4" stroke-dasharray="${atk.target_is_base ? "0" : "5,3"}" marker-end="${mk}">
+          <title>${esc(tip)}</title>
+        </path>
+        <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="9" fill="#0f1115" stroke="${col}" stroke-width="1.5"/>
+        <text x="${mx.toFixed(1)}" y="${(my + 3.5).toFixed(1)}" fill="#fff" font-size="9.5" font-weight="800" text-anchor="middle">${atk.attacker_power}</text>
+      </g>`;
+  });
+
+  svg.setAttribute("viewBox", `0 0 ${stRect.width} ${stRect.height}`);
+  svg.innerHTML = paths;
+}
+
+window.addEventListener("resize", () => {
+  const snaps = MATCH.board_snapshots || [];
+  if (snaps.length && snaps[curBoardIdx]) drawBoardArrows(snaps[curBoardIdx]);
+});
+
+renderHeader();
+renderTopStats();
+renderFilterPills();
+renderTempoAndTimeline();
+
+(function() {
+  const wrap = document.getElementById("resModeToggle");
+  if (!wrap) return;
+  wrap.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button");
+    if (!btn) return;
+    const mode = btn.dataset.mode || (btn.textContent.toLowerCase().includes("spent") ? "spent" : "total");
+    curResMode = mode;
+    wrap.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+    renderResourcesChart();
+  });
+})();
+
+renderBoardReplay();
+renderLegend();
+recompute();
+</script>
+
+<div id="cardZoomOverlay">
+  <img id="cardZoomImg" src="" alt="" />
+  <span id="cardZoomHint"></span>
+</div>
+<script>
+(function() {
+  const overlay = document.getElementById("cardZoomOverlay");
+  const zoomImg = document.getElementById("cardZoomImg");
+  const zoomHint = document.getElementById("cardZoomHint");
+  let activeEl = null;
+  let ctrlHeld = false;
+
+  function updateZoomSrc() {
+    if (!activeEl) return;
+    const front = activeEl.getAttribute("src") || "";
+    const back = activeEl.getAttribute("data-back") || "";
+    if (back) {
+      zoomImg.src = ctrlHeld ? back : front;
+      zoomHint.textContent = ctrlHeld ? "Unit side (release Ctrl to flip back)" : "Hold Ctrl to flip leader";
+      zoomHint.classList.add("show");
+    } else {
+      zoomImg.src = front;
+      zoomHint.classList.remove("show");
+    }
+    applyZoomDims();
+  }
+
+  function applyZoomDims() {
+    if (!zoomImg.naturalWidth || !zoomImg.naturalHeight) return;
+    if (zoomImg.naturalWidth > zoomImg.naturalHeight) {
+      zoomImg.style.width = "min(440px, 44vw)";
+      zoomImg.style.height = "auto";
+    } else {
+      zoomImg.style.height = "min(480px, 80vh)";
+      zoomImg.style.width = "auto";
+    }
+  }
+
+  function positionOverlay(clientX, clientY) {
+    lastX = clientX;
+    lastY = clientY;
+    const pad = 18;
+    const rect = overlay.getBoundingClientRect();
+    const w = rect.width || 300;
+    const h = rect.height || 400;
+    let left = clientX + pad;
+    let top = clientY - h / 2;
+    if (left + w > window.innerWidth - 10) left = clientX - w - pad;
+    if (left < 10) left = 10;
+    if (top < 10) top = 10;
+    if (top + h > window.innerHeight - 10) top = window.innerHeight - h - 10;
+    overlay.style.left = left + "px";
+    overlay.style.top = top + "px";
+  }
+
+  let lastX = 0, lastY = 0;
+  zoomImg.addEventListener("load", () => {
+    applyZoomDims();
+    if (activeEl) positionOverlay(lastX, lastY);
+  });
+
+    document.addEventListener("mouseover", (ev) => {
+    const t = ev.target.closest("img.zoomable");
+    if (!t || !t.getAttribute("src")) return;
+    activeEl = t;
+    ctrlHeld = ev.ctrlKey;
+    updateZoomSrc();
+    overlay.classList.add("show");
+    positionOverlay(ev.clientX, ev.clientY);
+  });
+
+  document.addEventListener("mousemove", (ev) => {
+    if (!activeEl) return;
+    if (ev.ctrlKey !== ctrlHeld) {
+      ctrlHeld = ev.ctrlKey;
+      updateZoomSrc();
+    }
+    positionOverlay(ev.clientX, ev.clientY);
+  });
+
+  document.addEventListener("mouseout", (ev) => {
+    const t = ev.target.closest("img.zoomable");
+    if (t && t === activeEl) {
+      activeEl = null;
+      overlay.classList.remove("show");
+    }
+  });
+
+  window.addEventListener("keydown", (ev) => {
+    if (ev.key === "Control" && !ctrlHeld) {
+      ctrlHeld = true;
+      updateZoomSrc();
+    }
+  });
+
+  window.addEventListener("keyup", (ev) => {
+    if (ev.key === "Control" && ctrlHeld) {
+      ctrlHeld = false;
+      updateZoomSrc();
+    }
+  });
+})();
+</script>
+</body>
+</html>
