@@ -1342,6 +1342,7 @@ function computeRecordRows(activeMatches) {
     // Pick the single Match MVP across both players (highest Impact; tie-break: Dmg -> Kills -> Winner)
     let mvp = null;
     for (const c of cards) {
+      if (c.card_type === "Token" || c.role === "Token") continue;
       if (!mvp) {
         mvp = c;
         continue;

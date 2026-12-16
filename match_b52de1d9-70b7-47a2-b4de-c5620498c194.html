@@ -1657,7 +1657,7 @@ function renderLegend() {
 
 function recompute() {
   const computed = MATCH.entries.map(calcEntry);
-  const mvpRef = [...computed].filter(r => r.impact > 0).sort((a, b) => b.impact - a.impact)[0] || null;
+  const mvpRef = [...computed].filter(r => r.impact > 0 && r.card_type !== "Token" && r.role !== "Token").sort((a, b) => b.impact - a.impact)[0] || null;
   renderAwards(computed, mvpRef);
   renderTable(computed, mvpRef);
 }
